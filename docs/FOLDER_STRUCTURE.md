@@ -15,7 +15,6 @@ EdibleFin/
 ├── CHANGELOG.md
 ├── CONTRIBUTING.md
 ├── ROADMAP.md
-├── BACKLOG_V2.md
 │
 ├── android-app/
 │   ├── .env.example                                   # Non-secret BuildConfig defaults (copied/overridden by optional .env)
@@ -64,7 +63,7 @@ EdibleFin/
 │   └── scripts/seed_firestore.py
 │
 └── docs/
-    ├── ANDROID_STUDIO_SETUP.md                        # Android Studio install, SDK/JDK, Honor X7a & Emulator run guide
+    ├── ANDROID_STUDIO_SETUP.md                        # Android Studio install, SDK/JDK, physical device & emulator run guide
     ├── PRODUCT.md
     ├── ARCHITECTURE.md
     ├── TECH_STACK.md

@@ -1,61 +1,102 @@
-> **Purpose:** Project entry point, 10-line executive summary, top 5 risks/recommendations, scope limits, and links to all `/docs` blueprints.
-> **Owner Agent:** Solo Developer (All Agents Read)
-> **Read First:** [AGENTS.md](./AGENTS.md), [docs/PRODUCT.md](./docs/PRODUCT.md), [docs/CONTRACTS.md](./docs/CONTRACTS.md)
-
 # EdibleFin
 
-An offline-first Android application built with **Kotlin (Jetpack Compose + Material 3)** and **on-device TensorFlow Lite** to help tourists on Olango Island, Cebu identify seven local fish species and view species-level edibility awareness in English and Cebuano.
+> Offline-first Android application built with **Kotlin**, **Jetpack Compose + Material 3**, and **on-device TensorFlow Lite** to help travelers and visitors on **Olango Island, Cebu** recognize local reef and market fish species and view bilingual (**English** / **Cebuano**) edibility awareness.
 
-## Executive Summary (Section 0)
-1. **EdibleFin** is a solo-developed Android app for tourists on Olango Island, Cebu covering local edible and hazardous reef/market fish species plus an unknown rejection class.
-2. **Primary AI Inference** runs 100% on-device using a **MobileNetV2** CNN exported to **TensorFlow Lite** (`Interpreter` + Support Library) with zero servers or cloud APIs *(TFLite classifier integration is wired in Kotlin; `.tflite` model weights await Phase 2 Colab training)*.
-3. **UI & Architecture** use **Jetpack Compose + Material 3**, MVVM + Repository pattern, manual `AppContainer` DI, adaptive launcher icon + `androidx.core:core-splashscreen`, clean monochrome Stoic design with Automatic/Light/Dark `ThemeMode`, Plus Jakarta Sans typography, Solar vector icons, floating pill bottom bar with smooth fade scrim, and 4-tab navigation (`Home`, `Identify`, `Guide`, `Settings` with pushed `Languages`, `Theme`, and `About` screens) opening directly to `Home`.
-4. **Data Storage** uses **Cloud Firestore (Spark free plan)** with public read-only security rules and zero authentication, paired with `DataStoreCatalogCache` and an identical bundled JSON catalog (`seed_fish_catalog.json` `schema_version = 2`, currently seeded offline with 10 local species and bundled `fish_*.jpg` drawables) so the app works offline on first launch.
-5. **Bilingual Support** provides English and Cebuano/Bisaya UI strings via Android string resources (`values` / `values-b+ceb`) and dual-language Firestore/JSON fish profiles (`_en` / `_ceb`).
-6. **Safety Guardrails** classify species strictly into `Edible` or `Not Recommended (Hazardous)` (with a `Toxic` caution chip on *Buriring* detail view), tune an `unknown` rejection threshold, warn if a hazardous fish appears in the Top-3, and display a fixed disclaimer.
-7. **Dataset Strategy** starts from zero with Olango Island market/landing-site photos supplemented by Creative Commons sources (iNaturalist/GBIF, Roboflow Universe, Kaggle, Wikimedia Commons) with full license tracking.
-8. **Leakage Prevention** splits datasets strictly by photo session or source (`GroupShuffleSplit`), never randomly by image.
-9. **Target Hardware** is `minSdk = 26` (Android 8.0), `targetSdk = 36` (`VERIFY`), validated on an **Honor X7a (RKY-LX2, Android 14, 6 GB RAM)** and trained on free Colab/Kaggle GPUs from a Windows 11 laptop.
-10. **Strict Academic Scope** excludes login, ads, analytics, cloud inference, paid billing plans, and non-development tasks.
+---
 
-### Top 5 Risks & Recommendations
-1. **Preprocessing Mismatch ("Works in Colab, Fails on Phone"):** Always share the exact crop, resize, color order, and normalization formula in [docs/CONTRACTS.md](./docs/CONTRACTS.md) and test with identical golden images on Colab and the Honor X7a.
-2. **Dataset Leakage from Burst Photos:** Never run a random image split on market photos of the same fish; split strictly by `session_id` / source ([docs/DATASET.md](./docs/DATASET.md)).
-3. **Hazardous Misclassified as Edible:** Missing *Buliring*, *Stonefish*, or *Lionfish* is the worst failure mode. Use class weights, confidence thresholding, and the Top-3 hazardous caution rule.
-4. **Scombridae Look-Alike Confusion (*Tulingan* vs *Tanigue*):** Explicitly evaluate and report this pair in the confusion matrix and ensure varied angles/tails during collection.
-5. **Unverified Cebuano Taxonomy & Copy:** Confirm *Tanigue* and *Buliring* local names with Olango vendors/FishBase and review all `VERIFY`-marked Cebuano text before release ([docs/VERIFY_BEFORE_BUILD.md](./docs/VERIFY_BEFORE_BUILD.md)).
+## Overview
+
+EdibleFin opens directly to **Home** with zero login, zero accounts, and zero cloud inference dependency. Designed for bright coastal conditions and intermittent mobile data, it pairs local on-device AI image classification with an offline-first **Cloud Firestore + DataStore + bundled JSON** species catalog.
+
+### Key Highlights
+- **100% On-Device Inference:** MobileNetV2 TensorFlow Lite pipeline (`Interpreter` + Support Library) running locally with zero backend inference servers or user photo uploads.
+- **Offline-First Catalog:** Public read-only **Cloud Firestore (Spark plan)** synced to **Jetpack DataStore** and backed by a bundled `seed_fish_catalog.json` (`schema_version = 2`) with bundled species photography.
+- **Bilingual English & Cebuano UI:** Live language switcher across Android string resources (`values` / `values-b+ceb`) and localized species profiles (`_en` / `_ceb`).
+- **Adaptive Monochrome UI:** Material 3 Stoic-inspired Light, Dark, and Automatic (`System`) themes, Plus Jakarta Sans typography, Solar vector icons, AndroidX Splash Screen, adaptive launcher icon, and a floating bottom navigation bar with synchronized transitions.
+- **Safety-First Post-Processing:** Unknown-class rejection threshold, Top-3 prediction alternatives, Hazardous-in-Top-3 caution banner, and fixed non-dismissible disclaimers.
+
+---
+
+## Supported Dataset (10 Local Species)
+
+| # | Common Name | Category | Scientific Name | Local Names |
+| :-: | :--- | :--- | :--- | :--- |
+| 1 | **Milkfish** | `Edible` | *Chanos chanos* | Bangus, Awa, Sabalo (adult) |
+| 2 | **Indian Oil Sardine** | `Edible` | *Sardinella longiceps* | Tamban, Tunsoy, Hawol-hawol, Kasig |
+| 3 | **Rabbitfish** | `Edible` | *Siganus canaliculatus* *(representative)* | Danggit, Samaral, Balawis |
+| 4 | **Mackerel Tuna** | `Edible` | *Euthynnus affinis* | Tulingan, Tulingan Puti, Kawakawa, Barilis |
+| 5 | **Parrotfish** | `Edible` | Subfamily *Scaridae* | Mol-mol, Mulmol, Loro |
+| 6 | **Stonefish** | `Not Edible` (`Not Recommended (Hazardous)`) | *Synanceia verrucosa* | Stonefish, Bantol, Noog-noog |
+| 7 | **Lionfish** | `Not Edible` (`Not Recommended (Hazardous)`) | *Pterois volitans* | Lionfish, Scorpionfish |
+| 8 | **Bumphead Parrotfish** | `Not Edible` (`Not Recommended (Hazardous)`) | *Bolbometopon muricatum* | Mameng, Mulmol, Loro, Puputan |
+| 9 | **Napoleon Wrasse** | `Not Edible` (`Not Recommended (Hazardous)`) | *Cheilinus undulatus* | Mameng, Humphead Wrasse, Napoleon Fish |
+| 10 | **Pufferfish** | `Edible` *(with `Toxic` caution on Detail)* | *Arothron manilensis* | Buriring |
 
 ---
 
 ## Mandatory Disclaimer
 
-* **English:** *"Species-based awareness only. EdibleFin cannot tell if this fish is fresh, safe, or properly prepared."*
-* **Cebuano (`VERIFY`):** *"Kaalam base sa klase sa isda lamang. Ang EdibleFin dili makasulti kon presko ba, luwas, o maayo ang pagka-andam niini nga isda."*
+> **English:** *"Species-based awareness only. EdibleFin cannot tell if this fish is fresh, safe, or properly prepared."*
+>
+> **Cebuano:** *"Kaalam base sa klase sa isda lamang. Ang EdibleFin dili makasulti kon presko ba, luwas, o maayo ang pagka-andam niini nga isda."*
 
 ---
 
-## Scope Limits
-- Identifies **only** the 7 supported species + `unknown_not_in_dataset`.
-- Species-level awareness only: does **not** detect freshness, spoilage, ciguatera, toxins, contamination, allergens, or disease.
-- No medical advice, cooking/preparation instructions, or personalized recommendations.
-- Results are **AI-assisted information**, not an expert determination.
-- No login, no cloud inference, no ads, no analytics, no paid tiers.
+## Scope & Safety Guardrails
+- **Species-Level Awareness Only:** EdibleFin does **not** detect freshness, spoilage, ciguatera, environmental toxins, contamination, allergens, or disease.
+- **Informational Only:** Results are AI-assisted informational guidance, never expert food-safety, medical, or regulatory determinations, and never include cooking or medical advice.
+- **Privacy & Free-Tier Compliance:** Zero login, zero ads, zero telemetry/analytics SDKs, zero billing accounts, and zero persistent saving or uploading of user photos.
+- **Target Compatibility:** `minSdk = 26` (Android 8.0) through `targetSdk = 36` (`VERIFY`), validated on physical Android 14 devices and trained on free Colab/Kaggle GPUs.
+
+---
+
+## Top Risks & Mitigations
+1. **Preprocessing Parity:** Share identical crop, resize (`224x224`), RGB order, and `[-1.0, 1.0]` normalization across Python training and Android (`docs/CONTRACTS.md`) and validate with golden vectors.
+2. **Dataset Leakage:** Group dataset splits strictly by `session_id` / source (`GroupShuffleSplit`), never randomly by image (`docs/DATASET.md`).
+3. **Hazardous Misclassification:** Apply safety class weights, confidence thresholding, and the Top-3 hazardous caution rule.
+4. **Look-Alike Confusion:** Collect diverse multi-angle samples for visually similar reef and pelagic species and evaluate pairwise confusion explicitly.
+5. **Local Vernacular Verification:** Confirm regional Olango Island spellings and handling notes with local fish vendors and FishBase/BFAR (`docs/VERIFY_BEFORE_BUILD.md`).
 
 ---
 
 ## Quick Start
-1. Review [AGENTS.md](./AGENTS.md) and [docs/CONTRACTS.md](./docs/CONTRACTS.md).
-2. Follow [docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md) to install Android Studio, open `android-app/`, and run the app on an Honor X7a or emulator.
-3. Follow [docs/DEVELOPMENT_SETUP.md](./docs/DEVELOPMENT_SETUP.md) for Python venv, Colab/Kaggle, and Firebase Spark setup.
-4. Follow [ROADMAP.md](./ROADMAP.md) and [docs/phases/PHASE-1-data-and-labels.md](./docs/phases/PHASE-1-data-and-labels.md) in dependency order.
+
+1. Read [AGENTS.md](./AGENTS.md) and [docs/CONTRACTS.md](./docs/CONTRACTS.md).
+2. Follow **[docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md)** to install Android Studio, open `android-app/`, and run the app on a physical Android phone or emulator.
+3. Follow **[docs/DEVELOPMENT_SETUP.md](./docs/DEVELOPMENT_SETUP.md)** for Windows 11 tooling, Python virtual environment, Colab/Kaggle GPU training, and Firebase Spark setup.
+4. Track build dependencies and milestones in [ROADMAP.md](./ROADMAP.md) and [docs/phases/PHASE-1-data-and-labels.md](./docs/phases/PHASE-1-data-and-labels.md).
 
 ---
 
 ## Repository Map
-- **Governance:** [AGENTS.md](./AGENTS.md) | [skills.md](./skills.md) | [CONTRIBUTING.md](./CONTRIBUTING.md) | [CHANGELOG.md](./CHANGELOG.md) | [ROADMAP.md](./ROADMAP.md) | [BACKLOG_V2.md](./BACKLOG_V2.md)
-- **Single Source of Truth:** [docs/CONTRACTS.md](./docs/CONTRACTS.md) | [docs/VERIFY_BEFORE_BUILD.md](./docs/VERIFY_BEFORE_BUILD.md) | [docs/OPEN_QUESTIONS.md](./docs/OPEN_QUESTIONS.md)
-- **Architecture & Client:** [docs/PRODUCT.md](./docs/PRODUCT.md) | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | [docs/TECH_STACK.md](./docs/TECH_STACK.md) | [docs/ANDROID_CLIENT.md](./docs/ANDROID_CLIENT.md)
-- **ML & Data:** [docs/ML_PIPELINE.md](./docs/ML_PIPELINE.md) | [docs/DATASET.md](./docs/DATASET.md) | [docs/DATA_MODEL.md](./docs/DATA_MODEL.md) | [docs/INTEGRATION.md](./docs/INTEGRATION.md)
-- **Ops, Security & QA:** [docs/SECURITY_PRIVACY.md](./docs/SECURITY_PRIVACY.md) | [docs/INFRASTRUCTURE.md](./docs/INFRASTRUCTURE.md) | [docs/TESTING_EVALS.md](./docs/TESTING_EVALS.md) | [docs/RELEASE_PLAYBOOK.md](./docs/RELEASE_PLAYBOOK.md)
-- **Setup, Risks & Glossary:** [docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md) | [docs/DEVELOPMENT_SETUP.md](./docs/DEVELOPMENT_SETUP.md) | [docs/FOLDER_STRUCTURE.md](./docs/FOLDER_STRUCTURE.md) | [docs/RISK_REGISTER.md](./docs/RISK_REGISTER.md) | [docs/GLOSSARY.md](./docs/GLOSSARY.md)
-- **Decisions & Phases:** [docs/decisions/README.md](./docs/decisions/README.md) | [docs/phases/PHASE-1-data-and-labels.md](./docs/phases/PHASE-1-data-and-labels.md) | [docs/source/README.md](./docs/source/README.md)
+
+| Category | Document | Description |
+| :--- | :--- | :--- |
+| **Governance** | [AGENTS.md](./AGENTS.md) | Universal project rules, locked architectural decisions, and path ownership boundaries |
+| **Governance** | [skills.md](./skills.md) | Role specifications for Android, ML, Data, and QA workflows |
+| **Governance** | [CONTRIBUTING.md](./CONTRIBUTING.md) | Branching rules, Conventional Commits, and pre-commit verification checklist |
+| **Governance** | [CHANGELOG.md](./CHANGELOG.md) | Versioned change history (no calendar dates) |
+| **Governance** | [ROADMAP.md](./ROADMAP.md) | Dependency-ordered build milestones and MVP scope |
+| **Contracts** | [docs/CONTRACTS.md](./docs/CONTRACTS.md) | Single source of truth for labels, tensors, preprocessing, thresholds, and schemas |
+| **Contracts** | [docs/VERIFY_BEFORE_BUILD.md](./docs/VERIFY_BEFORE_BUILD.md) | Master registry of open `VERIFY` items and verification steps |
+| **Contracts** | [docs/OPEN_QUESTIONS.md](./docs/OPEN_QUESTIONS.md) | Remaining developer decisions mapped to blocked phases |
+| **Setup & Structure** | [docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md) | Android Studio installation, SDK/JDK setup, and physical device/emulator run guide |
+| **Setup & Structure** | [docs/DEVELOPMENT_SETUP.md](./docs/DEVELOPMENT_SETUP.md) | Windows 11, Python venv, Google Colab/Kaggle, and Firebase Spark setup |
+| **Setup & Structure** | [docs/FOLDER_STRUCTURE.md](./docs/FOLDER_STRUCTURE.md) | Full workspace directory tree and Git tracking policy |
+| **Product & Client** | [docs/PRODUCT.md](./docs/PRODUCT.md) | Target users, 10-species safety catalog, disclaimers, and UX principles |
+| **Product & Client** | [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md) | End-to-end on-device architecture, offline fallback strategy, and performance targets |
+| **Product & Client** | [docs/TECH_STACK.md](./docs/TECH_STACK.md) | Exact Gradle/Compose/TFLite/Firebase versions and planned Python tooling |
+| **Product & Client** | [docs/ANDROID_CLIENT.md](./docs/ANDROID_CLIENT.md) | Kotlin package structure, screen specifications, motion constants, and Compose snippets |
+| **ML & Data** | [docs/ML_PIPELINE.md](./docs/ML_PIPELINE.md) | MobileNetV2 training pipeline, safety evaluation gates, and FP16 TFLite export |
+| **ML & Data** | [docs/DATASET.md](./docs/DATASET.md) | Olango field collection, Creative Commons sourcing, and manifest schema |
+| **ML & Data** | [docs/DATA_MODEL.md](./docs/DATA_MODEL.md) | Cloud Firestore schemas and 10-species `seed_fish_catalog.json` dataset |
+| **ML & Data** | [docs/INTEGRATION.md](./docs/INTEGRATION.md) | Bundling `.tflite` into Android, parity debugging, and golden-image tests |
+| **Ops, Security & QA** | [docs/SECURITY_PRIVACY.md](./docs/SECURITY_PRIVACY.md) | Read-only Firestore rules, Spark quota protection, and device privacy stance |
+| **Ops, Security & QA** | [docs/INFRASTRUCTURE.md](./docs/INFRASTRUCTURE.md) | Zero-cost free-tier services, quotas, and excluded paid services |
+| **Ops, Security & QA** | [docs/TESTING_EVALS.md](./docs/TESTING_EVALS.md) | Build/lint checks, planned unit/UI tests, manual test matrix, and profiling targets |
+| **Ops, Security & QA** | [docs/RELEASE_PLAYBOOK.md](./docs/RELEASE_PLAYBOOK.md) | Keystore generation, R8 rules, and release APK installation steps |
+| **Reference** | [docs/RISK_REGISTER.md](./docs/RISK_REGISTER.md) | Project technical risks and mitigations |
+| **Reference** | [docs/GLOSSARY.md](./docs/GLOSSARY.md) | Domain and technical terminology dictionary |
+| **Decisions & Phases** | [docs/decisions/README.md](./docs/decisions/README.md) | Architecture Decision Records (`ADR-0001` through `ADR-0009`) |
+| **Decisions & Phases** | [docs/phases/PHASE-1-data-and-labels.md](./docs/phases/PHASE-1-data-and-labels.md) | Ordered build phases (`PHASE-1` through `PHASE-5`) |
+| **Decisions & Phases** | [docs/source/README.md](./docs/source/README.md) | Biological reference sources and `VERIFY` promotion workflow |

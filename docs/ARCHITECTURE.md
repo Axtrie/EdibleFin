@@ -8,7 +8,7 @@
 
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
-│                 ANDROID DEVICE (Honor X7a / Android 8.0+ minSdk 26)          │
+│                 ANDROID DEVICE (Android 8.0+ / minSdk 26)                    │
 │                                                                              │
 │  ┌────────────────────────────────────────────────────────────────────────┐  │
 │  │ Jetpack Compose + Material 3 UI (Home | Identify | Guide | Settings)   │  │
@@ -62,7 +62,7 @@
 
 ## 3. Offline Strategy Evaluation & Implementation
 
-| Option | Behavior on First Launch Offline | Live Update Support | Complexity for Solo Dev | Verdict |
+| Option | Behavior on First Launch Offline | Live Update Support | Implementation Complexity | Verdict |
 | :--- | :--- | :--- | :--- | :--- |
 | **A. Firestore Persistent Cache Only** | **Fails** — cache is empty until at least one online fetch succeeds. | Yes | Low | Insufficient alone |
 | **B. Bundled JSON Only (No Firestore)** | Works 100% offline immediately. | None (requires APK rebuild) | Lowest | Violates Firestore DB requirement |
@@ -72,12 +72,12 @@
 
 ---
 
-## 4. Non-Functional Targets (Honor X7a Baseline)
+## 4. Non-Functional Targets (Target Physical Android Device)
 
 | Target | Metric / Budget | Verification Status / Method |
 | :--- | :--- | :--- |
-| **Inference Latency (Honor X7a)** | `< 250 ms` warm average (`< 500 ms` cold init) | Pending Phase 2 `.tflite` model (`TESTING_EVALS.md`) |
+| **Inference Latency (On-Device)** | `< 250 ms` warm average (`< 500 ms` cold init) | Pending Phase 2 `.tflite` model (`TESTING_EVALS.md`) |
 | **APK Size** | `< 35 MB` release APK (`< 45 MB` max) | Current debug APK ~45.2 MB (`assembleDebug`, pre-R8 shrink, pre-WebP optimization) |
-| **Peak RAM Footprint** | `< 220 MB` during CameraX + TFLite | Android Studio Profiler on Honor X7a (Phase 5) |
-| **API Compatibility** | `minSdk = 26` (Android 8.0), `targetSdk = 36` (`VERIFY`) | Configured in `app/build.gradle.kts`; verified on Honor X7a (Android 14) |
+| **Peak RAM Footprint** | `< 220 MB` during CameraX + TFLite | Android Studio Profiler on physical Android device (Phase 5) |
+| **API Compatibility** | `minSdk = 26` (Android 8.0), `targetSdk = 36` (`VERIFY`) | Configured in `app/build.gradle.kts`; verified on Android 14 physical phone |
 | **Accessibility** | `48dp` min touch targets (`MinTouch`), `Role.Tab` semantics, non-color-only `StatusChip`s | Implemented in Compose UI; manual TalkBack check in Phase 5 |

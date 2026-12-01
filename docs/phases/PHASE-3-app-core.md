@@ -5,7 +5,7 @@
 # PHASE-3: Android App Core
 
 * **Owner Agent:** Android Agent
-* **Current Status:** `Done` — All Phase 3 app shell, theme, splash/launcher icon, offline repository, Guide, FishDetail, Settings/Languages/Theme/About, and EN/CEB features are implemented and verified on Honor X7a (with live Firestore sync remaining optional until `google-services.json` is added).
+* **Current Status:** `Done` — All Phase 3 app shell, theme, splash/launcher icon, offline repository, Guide, FishDetail, Settings/Languages/Theme/About, and EN/CEB features are implemented and verified on physical Android hardware (with live Firestore sync remaining optional until `google-services.json` is added).
 * **Goal:** Build the offline-capable Jetpack Compose shell, floating bottom navigation, Firestore read-only + DataStore + JSON fallback repository, Fish Guide, Settings screen (with Languages, Theme, About), and EN/CEB language switcher.
 
 ## Entry Criteria
@@ -22,6 +22,6 @@
 - Ran in parallel with [PHASE-1](./PHASE-1-data-and-labels.md) and [PHASE-2](./PHASE-2-model-training.md).
 
 ## Exit Criteria
-- [x] App launches straight to `Home` on Honor X7a with zero login/auth.
+- [x] App launches straight to `Home` on physical Android devices with zero login/auth.
 - [x] Fresh install in Airplane Mode loads all 10 bundled species in `Home`, `Guide`, and `GuideDetail`.
 - [x] EN/CEB switch and ThemeMode (`Automatic`/`Light`/`Dark`) update UI and species profiles live.

@@ -4,7 +4,7 @@
 
 # DEVELOPMENT_SETUP.md — Windows 11 Setup Guide
 
-> **Android Studio Users:** For detailed Android Studio installation, SDK API 36 / JDK setup, Gradle Sync, Honor X7a USB/wireless debugging, and running the app, see the dedicated **[ANDROID_STUDIO_SETUP.md](./ANDROID_STUDIO_SETUP.md)** guide.
+> **Android Studio Users:** For detailed Android Studio installation, SDK API 36 / JDK setup, Gradle Sync, physical phone USB/wireless debugging, and running the app, see the dedicated **[ANDROID_STUDIO_SETUP.md](./ANDROID_STUDIO_SETUP.md)** guide.
 
 ---
 
@@ -15,7 +15,7 @@
    * Android SDK Platform matching `compileSdk = 36` / `targetSdk = 36` (`VERIFY`) and optional `API 26` system image (`minSdk = 26`).
    * Android SDK Build-Tools + Platform-Tools (`adb`).
    * Bundled JetBrains Runtime / **JDK 17+** (`app/build.gradle.kts` targets Java 17 bytecode; check `org.gradle.java.home` in `android-app/gradle.properties`).
-4. **Honor X7a Debugging:** On the Honor X7a (`Android 14`), enable *Developer Options* (tap Build Number 7 times) → enable **USB Debugging** (or **Wireless debugging**) → verify with `adb devices`.
+4. **Physical Device Debugging:** On your Android device (`Android 14` or `8.0+`), enable *Developer Options* (tap Build Number 7 times) → enable **USB Debugging** (or **Wireless debugging**) → verify with `adb devices`.
 
 ---
 
@@ -46,4 +46,4 @@ pip install firebase-admin
   1. Open [Firebase Console](https://console.firebase.google.com/) → **Add Project** (disable Google Analytics during creation to keep zero telemetry) → verify plan stays **Spark (No-Cost)**.
   2. Click **Firestore Database → Create database** → choose nearest Asia/Southeast Asia region (e.g., `asia-southeast1`, `VERIFY`) → start in **Production mode** → paste rules from `data/firestore/firestore.rules` ([SECURITY_PRIVACY.md](./SECURITY_PRIVACY.md)) and **Publish**.
   3. Register an **Android App** in Firebase Project Settings using package name `com.ediblefin.app`, download `google-services.json`, and place it at `android-app/app/google-services.json` (gitignored).
-  4. Seed the categories and species once using `python data/scripts/seed_firestore.py` ([DATA_MODEL.md](./DATA_MODEL.md)), then verify live sync on the Honor X7a.
+  4. Seed the categories and species once using `python data/scripts/seed_firestore.py` ([DATA_MODEL.md](./DATA_MODEL.md)), then verify live sync on a physical Android device.

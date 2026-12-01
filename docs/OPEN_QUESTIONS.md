@@ -1,5 +1,5 @@
-> **Purpose:** Short list of remaining decisions and inputs needed strictly from the solo developer, mapped to the files and phases they block.
-> **Owner Agent:** Governance (Solo Developer)
+> **Purpose:** Short list of remaining decisions and inputs needed from the developer, mapped to the files and phases they block.
+> **Owner Agent:** Governance (Developer)
 > **Read First:** [AGENTS.md](../AGENTS.md), [VERIFY_BEFORE_BUILD.md](./VERIFY_BEFORE_BUILD.md)
 
 # OPEN_QUESTIONS.md — Questions Needed From Developer

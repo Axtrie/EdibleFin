@@ -71,7 +71,7 @@ unknown_not_in_dataset
   * Filter or badge `unknown_not_in_dataset` clearly in UI explanations.
 * **Hazardous-in-Top-3 Caution Rule:**
   * If **any** candidate in `top_3` has `model_label ∈ {"buliring", "stonefish", "lionfish"}` **and** `confidence >= HAZARD_TOP3_THRESHOLD`, **AND** the Top-1 result is not already categorized as `Not Recommended (Hazardous)` (including if Top-1 is `Edible` or `Unable to Identify`), the Result UI **must** display a high-visibility safety caution banner warning that a hazardous look-alike scored in the top predictions.
-* **Image Quality Pre-Check (`ImageQualityChecker`) (`VERIFY` calibrated thresholds on Honor X7a):**
+* **Image Quality Pre-Check (`ImageQualityChecker`) (`VERIFY` calibrated thresholds on physical Android camera photos):**
   * Minimum width/height: `224 px`
   * Dark/Overexposed mean luma bounds: `< 30f` or `> 240f` (0–255 scale, `VERIFY`)
   * Blur (Laplacian variance): `< 60.0` triggers soft retake warning (`VERIFY`)

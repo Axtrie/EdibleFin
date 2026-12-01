@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">EdibleFin</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_identify">Identify</string>
+    <string name="nav_guide">Guide</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Lowercase Screen Titles with Trailing Period -->
+    <string name="screen_title_home">ediblefin.</string>
+    <string name="screen_title_identify">identify.</string>
+    <string name="screen_title_guide">guide.</string>
+    <string name="screen_title_about">about.</string>
+    <string name="screen_title_detail">detail.</string>
+    <string name="screen_title_result">result.</string>
+    <string name="screen_title_settings">settings.</string>
+    <string name="screen_title_languages">languages.</string>
+    <string name="screen_title_theme">theme.</string>
+
+    <!-- Shared Actions & Overlines -->
+    <string name="see_all">See all</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="back">Back</string>
+    <string name="result_overline">IDENTIFICATION RESULT</string>
+    <string name="identify_tips_overline">IMAGE TIPS</string>
+
+    <!-- Fixed Mandatory Disclaimer & Awareness Notice -->
+    <string name="awareness_notice_title">Species-Level Awareness Only</string>
+    <string name="awareness_notice_body">EdibleFin cannot tell if this fish is fresh, safe, or properly prepared.</string>
+    <string name="disclaimer_fixed">EdibleFin cannot tell if this fish is fresh, safe, or properly prepared.</string>
+    <string name="ai_assisted_note">AI-assisted information only, not an expert determination.</string>
+
+    <!-- Settings -->
+    <string name="settings_group_preferences">Preferences</string>
+    <string name="settings_group_about">About</string>
+    <string name="settings_languages_title">Languages</string>
+    <string name="settings_theme_title">Theme</string>
+    <string name="settings_about_title">About</string>
+
+    <!-- Language Screen -->
+    <string name="language_english">English</string>
+    <string name="language_cebuano">Cebuano</string>
+    <string name="language_cebuano_full">Cebuano (Bisaya)</string>
+
+    <!-- Theme Screen -->
+    <string name="theme_automatic">Automatic</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+
+    <!-- Home -->
+    <string name="home_hero_headline">Know your fish.\nKnow what\'s safe.</string>
+    <string name="home_hero_cta">Identify a fish</string>
+    <string name="home_hero_overline">EdibleFin</string>
+    <string name="home_section_guide">Fish Guide</string>
+    <string name="home_section_features">Features</string>
+    <string name="home_feature_identify_title">Fish Identification</string>
+    <string name="home_feature_identify_desc">Classify whole-fish side profile photos with on-device AI.</string>
+    <string name="home_feature_info_title">Fish Information</string>
+    <string name="home_feature_info_desc">Explore local Cebuano names, scientific classification, and habitats.</string>
+    <string name="home_feature_safety_title">Edibility Awareness</string>
+    <string name="home_feature_safety_desc">Understand safety warnings and avoid hazardous reef species.</string>
+    <string name="home_subtitle">Olango Island Fish Identification &amp; Edibility Awareness</string>
+    <string name="home_cta_identify">Identify Fish</string>
+    <string name="home_cta_guide">View Fish Guide</string>
+    <string name="home_safety_title">Species-Level Awareness Only</string>
+    <string name="home_safety_body">EdibleFin cannot tell if this fish is fresh, safe, or properly prepared.</string>
+
+    <!-- Identify & Result -->
+    <string name="identify_title">Identify a Fish</string>
+    <string name="identify_capture">Open Camera</string>
+    <string name="identify_capture_btn">Capture image</string>
+    <string name="identify_shutter">Take Photo</string>
+    <string name="identify_cancel_camera">Cancel</string>
+    <string name="identify_upload">Upload Gallery</string>
+    <string name="identify_upload_btn">Upload image</string>
+    <string name="identify_run">Identify</string>
+    <string name="identify_run_btn">Identify fish</string>
+    <string name="identify_remove">Remove</string>
+    <string name="identify_remove_btn">Remove</string>
+    <string name="identify_tips_title">Photo Tips</string>
+    <string name="identify_tips_body">Use bright natural light, center the whole fish side profile, and avoid heavy glare or cluttered backgrounds.</string>
+    <string name="identify_tip_1_title">Natural lighting</string>
+    <string name="identify_tip_1_desc">Use bright, diffuse natural daylight and avoid harsh shadows.</string>
+    <string name="identify_tip_2_title">Side-profile framing</string>
+    <string name="identify_tip_2_desc">Keep the entire body, fins, and head centered in the frame.</string>
+    <string name="identify_tip_3_title">Clean background</string>
+    <string name="identify_tip_3_desc">Lay flat on a uniform surface and avoid glare or water reflections.</string>
+    <string name="identify_analyzing">Classifying on your device…</string>
+    <string name="identify_camera_denied">Camera permission is needed to take a photo. Allow access in Settings or upload from your gallery.</string>
+    <string name="identify_open_settings">Open Settings</string>
+    <string name="identify_status_empty">No photo selected</string>
+    <string name="identify_status_camera">Camera preview active</string>
+    <string name="identify_status_ready">Photo ready for identification</string>
+    <string name="identify_status_analyzing">Running on-device model…</string>
+    <string name="result_title">Identification Result</string>
+    <string name="result_your_photo">Your Photo</string>
+    <string name="result_ref_photo">Reference</string>
+    <string name="result_unable_title">Unable to Identify</string>
+    <string name="result_unable_body">This image does not match the supported fish species with high confidence. Please consult a local fish vendor or retake a clearer side-profile photo.</string>
+    <string name="result_hazard_top3_warning">Safety Caution: A potentially hazardous species (%1$s) appeared in the top predictions. Verify carefully before handling.</string>
+    <string name="result_confidence">Confidence</string>
+    <string name="result_top3">Top 3 Possibilities</string>
+    <string name="result_description">Description</string>
+    <string name="result_habitat">Habitat</string>
+    <string name="result_safety">Safety Information</string>
+    <string name="result_source">Source</string>
+    <string name="result_scan_another">Identify Another Fish</string>
+    <string name="result_view_full_profile">View Full Species Profile</string>
+    <string name="result_btn_more">More</string>
+    <string name="result_browse_guide">Browse Fish Guide</string>
+    <string name="result_tap_for_details">Tap a species to view details</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Fish Guide</string>
+    <string name="guide_tab_edible">Edible</string>
+    <string name="guide_tab_hazardous">Not Edible</string>
+    <string name="guide_search_hint">Search common or scientific name…</string>
+    <string name="guide_clear_search">Clear</string>
+    <string name="guide_empty_search">No matching species found for \"%1$s\".</string>
+    <string name="guide_local_names">Local Names</string>
+    <string name="guide_back">Back</string>
+    <string name="guide_not_found">Species not found.</string>
+    <string name="badge_edible">Edible</string>
+    <string name="badge_hazardous">Not Edible</string>
+    <string name="badge_caution">Caution</string>
+    <string name="badge_caution_toxic">Toxic</string>
+    <string name="detail_hazardous_warning_sentence">Not recommended for consumption. Handle only with extreme caution or avoid contact.</string>
+
+    <!-- About -->
+    <string name="about_headline_tag">Olango Island Fish Identification &amp; Edibility Awareness</string>
+    <string name="about_academic_title">An Artificial Intelligence-Driven System for Fish Species Identification and Edibility Awareness Among Tourists in Olango Island, Cebu.</string>
+    <string name="about_badge_species_scope">10 species | Olango Focus</string>
+    <string name="about_badge_ai_model">Cloud CNN | Vision Model</string>
+    <string name="about_badge_database">Firestore | NoSQL Guide</string>
+    <string name="about_mission_overline">Mission &amp; Purpose</string>
+    <string name="about_mission_title">Tourist Marine Safety &amp; Awareness</string>
+    <string name="about_mission_body">EdibleFin bridges the knowledge gap for tourists encountering unfamiliar coastal and reef fish around Olango Island, Cebu—delivering instant species lookup alongside clear Edible or Non-Edible / Toxic awareness without login barriers.</string>
+    <string name="about_architecture_overline">Cloud AI Architecture</string>
+    <string name="about_architecture_title">Server-Side CNN + Firebase Firestore</string>
+    <string name="about_architecture_body">Photos captured via camera or selected from the gallery are preprocessed on-device and dispatched to the Cloud Convolutional Neural Network (CNN) API covering Bangus (milkfish), Tamban tuloy (Sardinella longiceps), Danggit (rabbitfish), Tulingan (Mackerel Tuna), Mulmul (parrotfish), Buriring (pufferfish), Gatasan (stonefish), Lionfish (Pterois spp), Taungan (Bumphead parrotfish), Mameng (Napoleon Wrasse). Matched species records and precautions are served from Firebase Firestore.</string>
+    <string name="about_conservation_overline">Marine Conservation</string>
+    <string name="about_conservation_title">Aligned with SDG 14: Life Below Water</string>
+    <string name="about_conservation_body">By educating visitors on local edible food fish and venomous reef species around Olango\'s marine sanctuaries, EdibleFin encourages responsible coastal recreation and respect for local marine biodiversity.</string>
+    <string name="about_destination_overline">Destination Scope</string>
+    <string name="about_destination_body">Tailored to the reef flats, seagrass beds, and coastal catches frequently seen by travelers around Olango Island.</string>
+    <string name="about_location_desc">Olango Island, Lapu-Lapu City, Cebu, Philippines</string>
+    <string name="about_team_overline">Research &amp; Development Team</string>
+    <string name="about_institution">Cebu Eastern College Inc. - BS Information Technology</string>
+</resources>

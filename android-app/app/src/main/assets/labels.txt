@@ -1,0 +1,8 @@
+bangus
+buliring
+lionfish
+mulmul
+stonefish
+tanigue
+tulingan
+unknown_not_in_dataset

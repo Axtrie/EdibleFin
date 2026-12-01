@@ -1,0 +1,326 @@
+{
+  "schema_version": 2,
+  "fish_categories": [
+    {
+      "id": "edible",
+      "name_en": "Edible",
+      "name_ceb": "Makaon",
+      "description_en": "Species generally recognized as edible. Species-level awareness only; always check freshness.",
+      "description_ceb": "Klase sa isda nga kasagarang makaon. Kaalam base sa klase lamang; susiha kanunay kon presko ba."
+    },
+    {
+      "id": "not_recommended_hazardous",
+      "name_en": "Not Recommended (Hazardous)",
+      "name_ceb": "Dili Irekomendar (Delikado)",
+      "description_en": "Species known to carry potent toxins, venomous spines, or protected conservation status. Avoid handling or consumption.",
+      "description_ceb": "Klase sa isda nga adunay hilo, makasakit nga tunok, o gipanalipdan sa balaod. Likayi ang paghikap o pagkaon."
+    }
+  ],
+  "fish_species": [
+    {
+      "id": "bangus",
+      "common_name": "Milkfish",
+      "local_names": {
+        "ceb": [
+          "Bangus",
+          "Awa",
+          "Sabalo (adult)"
+        ],
+        "tl": [
+          "Bangus"
+        ],
+        "en": [
+          "Milkfish"
+        ]
+      },
+      "scientific_name": "Chanos chanos",
+      "description_en": "Milkfish has an elongated, streamlined, and silvery body with a deeply forked tail. Its back is usually bluish or greenish, while its belly is silvery white. It has a relatively small mouth without teeth and feeds mainly on algae, plankton, and other small organisms.",
+      "description_ceb": "Ang bangus adunay taas, hapsay, ug pilaknon nga lawas nga may lawom nga pikas sa ikog. Kasagaran asulon o berdehon ang likod niini, samtang ang tiyan pilaknon ug puti. Gamay ra ang baba niini nga walay ngipon ug mokaon nag-una sa lumot, plankton, ug uban pang gagmayng organismo.",
+      "habitat": "Coastal waters, estuaries, lagoons, and fishponds.",
+      "habitat_en": "Coastal waters, estuaries, lagoons, and fishponds.",
+      "habitat_ceb": "Daplin sa baybayon, estero, lagon, ug mga punong sa isda.",
+      "safety_info_en": "Milkfish is commonly consumed in the Philippines and is generally safe when properly handled, cleaned, and thoroughly cooked. It contains numerous small bones, so extra care is needed when eating. Always ensure that the fish is fresh and properly stored to prevent foodborne illness.",
+      "safety_info_ceb": "Ang bangus kasagarang gikaon sa Pilipinas ug kasagarang luwas kon husto ang pagdumala, paghinlo, ug pagkaluto niini. Daghan kini og gagmay nga mga bukog, busa gikinahanglan ang dugang pag-amping sa pagkaon. Siguroha kanunay nga presko ug maayong pagkatipig ang isda aron malikayan ang sakit gikan sa pagkaon.",
+      "category": "Edible",
+      "model_label": "bangus",
+      "image_asset": "fish_bangus",
+      "verified_source": "FishBase (Chanos chanos)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "tamban_tuloy",
+      "common_name": "Indian Oil Sardine",
+      "local_names": {
+        "ceb": [
+          "Tamban tuloy",
+          "Tamban",
+          "Tunsoy",
+          "Hawol-hawol",
+          "Kasig"
+        ],
+        "tl": [
+          "Tamban",
+          "Tunsoy"
+        ],
+        "en": [
+          "Indian Oil Sardine"
+        ]
+      },
+      "scientific_name": "Sardinella longiceps",
+      "description_en": "This fish has a slender, elongated, and silvery body with a bluish upper surface. It has a forked tail, a relatively large eye, and a distinctive dark marking near the gill cover. It feeds mainly on phytoplankton and small crustaceans.",
+      "description_ceb": "Kining isdaa adunay yagpis, taas, ug pilaknon nga lawas nga may asulon nga ibabawng bahin. Aduna kini pikas nga ikog, medyo dakong mata, ug linaing itom nga marka duol sa taklob sa hasang. Mokaon kini nag-una sa phytoplankton ug gagmayng crustacean.",
+      "habitat": "Tropical coastal waters and open seas.",
+      "habitat_en": "Tropical coastal waters and open seas.",
+      "habitat_ceb": "Tropikal nga kadagatan sa baybayon ug lawod.",
+      "safety_info_en": "Indian oil sardines are generally safe for human consumption when fresh and properly cooked. They are commonly prepared by frying, drying, smoking, and canning. Proper refrigeration is important because sardines can deteriorate quickly after being caught.",
+      "safety_info_ceb": "Ang tamban tuloy kasagarang luwas kan-on sa tawo kon presko ug hustong pagkaluto. Kasagaran kining giandam pinaagi sa pagprito, pagbuwad, pagtinapa, ug pagdelata. Importante ang hustong pagpabugnaw kay ang tamban daling madaot human madakpan.",
+      "category": "Edible",
+      "model_label": "tamban_tuloy",
+      "image_asset": "fish_tamban_tuloy",
+      "verified_source": "FishBase (Sardinella longiceps)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "danggit",
+      "common_name": "Rabbitfish",
+      "local_names": {
+        "ceb": [
+          "Danggit",
+          "Samaral",
+          "Balawis"
+        ],
+        "tl": [
+          "Samaral"
+        ],
+        "en": [
+          "Rabbitfish"
+        ]
+      },
+      "scientific_name": "Siganus canaliculatus",
+      "description_en": "Rabbitfish have an oval-shaped, laterally compressed body with a small mouth and relatively pointed snout. Their coloration varies depending on the species, but many have brown, greenish, or yellowish bodies with spots or markings. They feed mainly on algae and seagrasses.",
+      "description_ceb": "Ang danggit adunay linginon-itlog ug lapad nga lawas nga may gamay nga baba ug talinis nga simod. Lain-lain ang kolor niini depende sa klase, apan daghan ang kapehon, berdehon, o dalagon nga lawas nga adunay mga tuldok o marka. Mokaon kini nag-una sa lumot ug mga lusay.",
+      "habitat": "Coral reefs, seagrass beds, and mangroves.",
+      "habitat_en": "Coral reefs, seagrass beds, and mangroves.",
+      "habitat_ceb": "Kagaangan, katunggan, ug mga dapit sa lusay.",
+      "safety_info_en": "Rabbitfish are commonly eaten in the Philippines, particularly as dried fish known as danggit. However, their dorsal, pelvic, and anal fin spines can cause painful puncture wounds. Handle carefully during cleaning and preparation. Proper cooking is recommended before consumption.",
+      "safety_info_ceb": "Ang danggit kasagarang gikaon sa Pilipinas, ilabina isip buwad. Hinuon, ang mga tunok sa kapay sa likod, tiyan, ug lubot makahatag og sakit nga tusok. Pag-amping sa pagkupot samtang naghinlo ug nag-andam. Girekomendar ang hustong pagluto sa dili pa kan-on.",
+      "category": "Edible",
+      "model_label": "danggit",
+      "image_asset": "fish_danggit",
+      "verified_source": "FishBase (Siganus canaliculatus)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "tulingan",
+      "common_name": "Mackerel Tuna",
+      "local_names": {
+        "ceb": [
+          "Tulingan",
+          "Tulingan Puti",
+          "Kawakawa",
+          "Barilis"
+        ],
+        "tl": [
+          "Tulingan"
+        ],
+        "en": [
+          "Mackerel Tuna",
+          "Kawakawa"
+        ]
+      },
+      "scientific_name": "Euthynnus affinis",
+      "description_en": "Mackerel tuna has a streamlined, muscular body with a pointed head, dark bluish upper surface, and silvery underside. Its back has distinctive dark wavy markings. It belongs to the tuna and mackerel family and is an active predator that feeds on smaller fish, squid, and crustaceans.",
+      "description_ceb": "Ang tulingan adunay hapsay ug unoron nga lawas nga may talinis nga ulo, itom-asulon nga ibabawng bahin, ug pilaknon nga ilalom. Ang likod niini adunay linaing itom nga balod-balod nga marka. Sakop kini sa pamilyang tuna ug mackerel ug usa ka lagsik nga manunukob nga mokaon og gagmayng isda, nukos, ug crustacean.",
+      "habitat": "Tropical coastal and offshore waters.",
+      "habitat_en": "Tropical coastal and offshore waters.",
+      "habitat_ceb": "Tropikal nga kadagatan sa baybayon ug lawod.",
+      "safety_info_en": "Mackerel tuna is commonly consumed and can be prepared through grilling, frying, smoking, and cooking in soups. However, tuna and other scombroid fish can develop histamine when improperly stored. Histamine is not destroyed by cooking, so proper chilling immediately after catching is essential.",
+      "safety_info_ceb": "Ang tulingan kasagarang gikaon ug mahimong lutoon pinaagi sa pagsugba, pagprito, pagtinapa, ug pagtula. Hinuon, ang tuna ug uban pang isda sa scombroid daling makapundo og histamine kon dili hustong pagkatipig. Ang histamine dili mawala sa pagluto, busa gikinahanglan gayod ang dali nga pagpabugnaw human madakpan.",
+      "category": "Edible",
+      "model_label": "tulingan",
+      "image_asset": "fish_tulingan",
+      "verified_source": "FishBase (Euthynnus affinis)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mulmul",
+      "common_name": "Parrotfish",
+      "local_names": {
+        "ceb": [
+          "Mol-mol",
+          "Mulmol",
+          "Loro"
+        ],
+        "tl": [
+          "Loro"
+        ],
+        "en": [
+          "Parrotfish"
+        ]
+      },
+      "scientific_name": "Subfamily Scaridae",
+      "description_en": "Parrotfish are recognized by their colorful bodies and distinctive beak-like mouths formed by fused teeth. Their mouth resembles a parrot's beak, which helps them scrape algae from coral surfaces. Their body coloration varies considerably depending on the species and stage of development.",
+      "description_ceb": "Ang mulmol mailhan pinaagi sa mabulukon niining lawas ug linaing baba nga morag sungo nga naporma gikan sa nagtapo nga mga ngipon. Ang baba niini morag sungo sa loro, nga motabang sa pagkagis og lumot gikan sa kagaangan. Ang kolor sa lawas niini magkalahi-lahi kaayo depende sa klase ug yugto sa pagtubo.",
+      "habitat": "Coral reefs, lagoons, and shallow marine waters.",
+      "habitat_en": "Coral reefs, lagoons, and shallow marine waters.",
+      "habitat_ceb": "Kagaangan, lagon, ug mabaw nga kadagatan.",
+      "safety_info_en": "Some parrotfish species are consumed in coastal communities. However, certain reef fish can carry ciguatoxins, which cause ciguatera fish poisoning. The risk depends on species, location, and local reef conditions. Proper cooking does not destroy ciguatoxins. Avoid eating fish from areas with known ciguatera warnings.",
+      "safety_info_ceb": "Dihang mga klase sa mulmol ginakaon sa mga komunidad sa baybayon. Hinuon, ang pipila ka isda sa kagaangan mahimong magdala og ciguatoxins, nga hinungdan sa ciguatera fish poisoning. Ang kapeligrohan nagdepende sa klase, dapit, ug kahimtang sa kagaangan. Ang pagluto dili makawala sa ciguatoxins. Likayi ang pagkaon og isda gikan sa mga dapit nga may pasidaan sa ciguatera.",
+      "category": "Edible",
+      "model_label": "mulmul",
+      "image_asset": "fish_mulmul",
+      "verified_source": "FishBase (Subfamily Scaridae)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "buriring",
+      "common_name": "Pufferfish",
+      "local_names": {
+        "ceb": [
+          "Buriring"
+        ],
+        "tl": [
+          "Buriring"
+        ],
+        "en": [
+          "Pufferfish"
+        ]
+      },
+      "scientific_name": "Arothron manilensis",
+      "description_en": "A small-sized pufferfish with a rounded body, brownish or greenish-gray upper surface, whitish belly, and several narrow dark stripes along its body. Its skin is covered with small prickles, and it can inflate its body when threatened.",
+      "description_ceb": "Gamay nga klase sa buriring nga may linginon nga lawas, kapehon o berde-abohon nga ibabawng bahin, puti nga tiyan, ug pipila ka hiktin nga itom nga mga badlis subay sa lawas niini. Ang panit niini nasapawan og gagmayng tunok-tunok, ug makapaburot kini sa iyang lawas kon mabutang sa peligro.",
+      "habitat": "Coral reefs, seagrass beds, and coastal waters.",
+      "habitat_en": "Coral reefs, seagrass beds, and coastal waters.",
+      "habitat_ceb": "Kagaangan, katunggan sa lusay, ug kadagatan sa baybayon.",
+      "safety_info_en": "This species is considered poisonous to eat and may contain tetrodotoxin, a powerful neurotoxin that can cause numbness, paralysis, breathing difficulties, and death. Ordinary cooking, boiling, or frying cannot reliably destroy the toxin. Although Buriring is traditionally consumed in some communities, consumption is dangerous and not recommended.",
+      "safety_info_ceb": "Kining klaseha giisip nga makahilo kon kan-on ug mahimong adunay tetrodotoxin, usa ka kusog nga neurotoxin nga makahatag og pagkamanhid, paralisis, kalisod sa pagginhawa, ug kamatayon. Ang ordinaryong pagluto, pagpabukal, o pagprito dili makawala sa hilo. Bisan tuod ang Buriring tradisyonal nga ginakaon sa pipila ka komunidad, delikado ang pagkaon niini ug wala kini girekomendar.",
+      "category": "Edible",
+      "caution_label_en": "Toxic",
+      "caution_label_ceb": "Makahilo",
+      "model_label": "buriring",
+      "image_asset": "fish_buriring",
+      "verified_source": "FishBase (Arothron manilensis)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "gatasan",
+      "common_name": "Stonefish",
+      "local_names": {
+        "ceb": [
+          "Stonefish",
+          "Bantol (regional name)",
+          "Noog-noog (regional name)"
+        ],
+        "tl": [
+          "Stonefish"
+        ],
+        "en": [
+          "Stonefish"
+        ]
+      },
+      "scientific_name": "Synanceia verrucosa",
+      "description_en": "Stonefish have rough, irregular, and heavily textured bodies that resemble rocks. Their coloration can be brown, gray, or mottled, allowing them to camouflage themselves in their surroundings. They possess strong venomous dorsal fin spines that act as a defense mechanism against predators.",
+      "description_ceb": "Ang stonefish adunay gansangon, dili regular, ug baga og hitsura nga lawas nga morag bato. Ang kolor niini mahimong kapehon, abohon, o kabang, nga nagtugot niini sa pagtago sa palibot. Aduna kini kusog nga makahilong mga tunok sa kapay sa likod nga panalipod batok sa mga manunukob.",
+      "habitat": "Coral reefs, rocky bottoms, and sandy seabeds.",
+      "habitat_en": "Coral reefs, rocky bottoms, and sandy seabeds.",
+      "habitat_ceb": "Kagaangan, batuhong ilalom, ug balasong salog sa dagat.",
+      "safety_info_en": "Stonefish are extremely dangerous because their dorsal spines contain potent venom. Accidental contact can cause intense pain, swelling, tissue damage, and potentially life-threatening complications.\n\nNever touch or attempt to handle a stonefish. In case of a suspected sting, seek immediate emergency medical attention. Hot-water immersion may be used as first aid while obtaining medical care, following medical guidance.",
+      "safety_info_ceb": "Labihan kadelikado ang stonefish tungod kay ang mga tunok sa likod niini adunay kusog nga hilo. Ang aksidenteng paghikap makahatag og grabe nga kasakit, paghubag, kadaot sa unod, ug kapeligrohan sa kinabuhi.\n\nAyaw gayod hikapa o sulayi sa paggunit ang stonefish. Kon gidudahang natunokan, pangita dayon og emerhensiyang medikal nga tabang. Ang pagbuntog sa init nga tubig mahimong gamiton isip pasiunang panabang samtang nagpaabot og medikal nga pag-atiman, subay sa medikal nga giya.",
+      "category": "Not Recommended (Hazardous)",
+      "model_label": "gatasan",
+      "image_asset": "fish_gatasan",
+      "verified_source": "FishBase (Synanceia verrucosa)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "lionfish",
+      "common_name": "Lionfish",
+      "local_names": {
+        "ceb": [
+          "Lionfish",
+          "Scorpionfish (general group names vary)"
+        ],
+        "tl": [
+          "Lionfish"
+        ],
+        "en": [
+          "Lionfish"
+        ]
+      },
+      "scientific_name": "Pterois volitans",
+      "description_en": "Lionfish have distinctive reddish-brown and white vertical stripes, large fan-like pectoral fins, and long, separated dorsal spines. Their appearance makes them easily recognizable among reef fish. They feed on smaller fish, shrimp, and other small marine animals.",
+      "description_ceb": "Ang lionfish adunay linaing pula-kapehon ug puti nga mga badlis, dagkong mga kapay sa kilid nga morag paypay, ug tag-as nga nagkabulag nga mga tunok sa likod. Ang panagway niini dali kaayong mailhan sa kagaangan. Mokaon kini sa gagmayng isda, pasayan, ug uban pang gagmayng mananap sa dagat.",
+      "habitat": "Coral reefs, lagoons, and rocky areas.",
+      "habitat_en": "Coral reefs, lagoons, and rocky areas.",
+      "habitat_ceb": "Kagaangan, lagon, ug batuhong mga dapit.",
+      "safety_info_en": "Lionfish have venomous spines located on their dorsal, pelvic, and anal fins. Their stings can cause severe pain, swelling, and other medical complications.\n\nHowever, their flesh itself is not venomous. Lionfish are eaten in some regions after careful removal of venomous spines and proper handling.",
+      "safety_info_ceb": "Ang lionfish adunay makahilong mga tunok nga nahimutang sa kapay sa likod, tiyan, ug lubot. Ang tusok niini makahatag og grabeng kasakit, paghubag, ug uban pang medikal nga komplikasyon.\n\nHinuon, ang unod mismo dili makahilo. Ang lionfish ginakaon sa pipila ka dapit human sa maampingong pagtangtang sa makahilong mga tunok ug hustong pag-andam.",
+      "category": "Not Recommended (Hazardous)",
+      "model_label": "lionfish",
+      "image_asset": "fish_lionfish",
+      "verified_source": "FishBase (Pterois volitans)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "taungan",
+      "common_name": "Bumphead Parrotfish",
+      "local_names": {
+        "ceb": [
+          "Mameng (usage varies)",
+          "Mulmol",
+          "Loro",
+          "Puputan"
+        ],
+        "tl": [
+          "Loro"
+        ],
+        "en": [
+          "Bumphead Parrotfish"
+        ]
+      },
+      "scientific_name": "Bolbometopon muricatum",
+      "description_en": "The bumphead parrotfish is the largest species of parrotfish. It has a large, thick body, a distinctive bulbous forehead, and a beak-like mouth. Adults usually have grayish-green or dark green coloration. They feed on algae, coral material, and other organisms found on reef surfaces.",
+      "description_ceb": "Ang bumphead parrotfish mao ang kinadak-ang klase sa mulmol. Aduna kini dako ug baga nga lawas, linaing bugdo nga agtang, ug baba nga morag sungo. Ang mga hamtong kasagaran abohon-berde o itom-berde ang kolor. Mokaon sila og lumot, bahin sa gasang, ug uban pang organismo sa ibabaw sa kagaangan.",
+      "habitat": "Coral reefs, reef slopes, and lagoons.",
+      "habitat_en": "Coral reefs, reef slopes, and lagoons.",
+      "habitat_ceb": "Kagaangan, bakilid sa kagaangan, ug mga lagon.",
+      "safety_info_en": "Bumphead parrotfish are not inherently poisonous. However, they are classified as Vulnerable (VU) on the IUCN Red List, with a decreasing population trend.\n\nThey are particularly vulnerable to overfishing because of their slow population recovery and long generation time.",
+      "safety_info_ceb": "Ang bumphead parrotfish dili kinaiyanhong makahilo. Hinuon, gipunting kini isip Vulnerable (VU) sa IUCN Red List, nga nagkagamay ang populasyon.\n\nDali kaayo silang maapektuhan sa sobrang pagpangisda tungod sa hinay nga pagdagsang sa populasyon ug taas nga panahon sa pagsanay.",
+      "category": "Not Recommended (Hazardous)",
+      "model_label": "taungan",
+      "image_asset": "fish_taungan",
+      "verified_source": "IUCN Red List (Bolbometopon muricatum - Vulnerable)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    },
+    {
+      "id": "mameng",
+      "common_name": "Napoleon Wrasse",
+      "local_names": {
+        "ceb": [
+          "Mameng",
+          "Humphead Wrasse",
+          "Napoleon Fish"
+        ],
+        "tl": [
+          "Mameng"
+        ],
+        "en": [
+          "Napoleon Wrasse"
+        ]
+      },
+      "scientific_name": "Cheilinus undulatus",
+      "description_en": "Napoleon wrasse is a large reef fish recognized by its prominent forehead hump, thick lips, and large body. Adults typically have greenish, bluish, or grayish coloration. It is one of the largest species in the wrasse family and can grow to more than two meters in length.",
+      "description_ceb": "Ang Napoleon wrasse maoy usa ka dakong isda sa kagaangan nga mailhan pinaagi sa iyang bugdo nga agtang, baga nga mga ngabil, ug dakong lawas. Ang mga hamtong kasagaran adunay berdehon, asulon, o abohon nga kolor. Usa kini sa kinadak-ang klase sa pamilyang wrasse ug mahimong motubo og kapin sa duha ka metros ang gitas-on.",
+      "habitat": "Coral reefs, reef slopes, and lagoons.",
+      "habitat_en": "Coral reefs, reef slopes, and lagoons.",
+      "habitat_ceb": "Kagaangan, bakilid sa kagaangan, ug mga lagon.",
+      "safety_info_en": "Napoleon wrasse is not inherently venomous. However, it is classified as Endangered (EN) on the IUCN Red List and is listed under Appendix II of CITES.\n\nLarge reef fish can also present ciguatera poisoning risks depending on their location and feeding environment.",
+      "safety_info_ceb": "Ang Napoleon wrasse dili kinaiyanhong makahilo. Hinuon, gipunting kini isip Endangered (EN) sa IUCN Red List ug nalista ubos sa Appendix II sa CITES.\n\nAng dagkong isda sa kagaangan mahimo usab nga magdala og kapeligrohan sa ciguatera poisoning depende sa ilang dapit ug palibot sa pagkaon.",
+      "category": "Not Recommended (Hazardous)",
+      "model_label": "mameng",
+      "image_asset": "fish_mameng",
+      "verified_source": "CITES Appendix II (Cheilinus undulatus)",
+      "updated_at": "2026-11-29T00:00:00Z"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Material 3 AppCompat-compatible theme required by AppCompatActivity for per-app locales -->
+    <style name="Theme.EdibleFin" parent="Theme.Material3.DayNight.NoActionBar" />
+
+    <!-- Starting Splash Theme: matches canvas #F3F3F3 in light mode and #121212 in values-night -->
+    <style name="Theme.EdibleFin.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/splash_background</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash_logo</item>
+        <item name="postSplashScreenTheme">@style/Theme.EdibleFin</item>
+    </style>
+</resources>

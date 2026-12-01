@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- VERIFY: Review all Cebuano/Bisaya translations with a native speaker before release -->
+<!-- VERIFY: Confirm Android values-b+ceb BCP-47 folder resolution on Honor X7a (API 34) and API 26 -->
+<resources>
+    <string name="app_name">EdibleFin</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Balay</string>
+    <string name="nav_identify">Ilha</string>
+    <string name="nav_guide">Giya</string>
+    <string name="nav_settings">Mga Setting</string>
+
+    <!-- Lowercase Screen Titles with Trailing Period -->
+    <string name="screen_title_home">ediblefin.</string>
+    <string name="screen_title_identify">ilha.</string>
+    <string name="screen_title_guide">giya.</string>
+    <string name="screen_title_about">bahin.</string>
+    <string name="screen_title_detail">detalye.</string>
+    <string name="screen_title_result">resulta.</string>
+    <string name="screen_title_settings">mga setting.</string>
+    <string name="screen_title_languages">mga pinulongan.</string>
+    <string name="screen_title_theme">tema.</string>
+
+    <!-- Shared Actions & Overlines -->
+    <string name="see_all">Tan-awa tanan</string>
+    <string name="dismiss">Isira</string>
+    <string name="back">Balik</string>
+    <string name="result_overline">RESULTA SA PAG-ILA</string>
+    <string name="identify_tips_overline">MGA SUGYOT SA HULAGWAY</string>
+
+    <!-- Fixed Mandatory Disclaimer & Awareness Notice -->
+    <string name="awareness_notice_title">Kaalam Base sa Klase Lamang</string>
+    <string name="awareness_notice_body">Ang EdibleFin dili makasulti kon presko ba, luwas, o maayo ang pagka-andam niini nga isda.</string>
+    <string name="disclaimer_fixed">Ang EdibleFin dili makasulti kon presko ba, luwas, o maayo ang pagka-andam niini nga isda.</string>
+    <string name="ai_assisted_note">Impormasyon nga gitabangan sa AI lamang, dili opisyal nga hukom sa eksperto.</string>
+
+    <!-- Settings -->
+    <string name="settings_group_preferences">Mga Kagustuhan</string>
+    <string name="settings_group_about">Mahitungod</string>
+    <string name="settings_languages_title">Mga Pinulongan</string>
+    <string name="settings_theme_title">Tema</string>
+    <string name="settings_about_title">Mahitungod</string>
+
+    <!-- Language Screen -->
+    <string name="language_english">Ingles</string>
+    <string name="language_cebuano">Cebuano</string>
+    <string name="language_cebuano_full">Cebuano (Bisaya)</string>
+
+    <!-- Theme Screen -->
+    <string name="theme_automatic">Awtomatiko</string>
+    <string name="theme_light">Hayag</string>
+    <string name="theme_dark">Ngitngit</string>
+
+    <!-- Home -->
+    <string name="home_hero_headline">Ilha imong isda.\nIlha ang luwas.</string>
+    <string name="home_hero_cta">Ilha ang isda</string>
+    <string name="home_hero_overline">EdibleFin</string>
+    <string name="home_section_guide">Giya sa Isda</string>
+    <string name="home_section_features">Mga Bahin</string>
+    <string name="home_feature_identify_title">Pag-ila sa Isda</string>
+    <string name="home_feature_identify_desc">Ilha ang tibuok isda gikan sa kilid nga hulagway gamit ang AI sa telepono.</string>
+    <string name="home_feature_info_title">Impormasyon sa Isda</string>
+    <string name="home_feature_info_desc">Sayri ang lokal nga ngalan, siyentipikanhong ngalan, ug pinuy-anan.</string>
+    <string name="home_feature_safety_title">Kaalam sa Pagkaon</string>
+    <string name="home_feature_safety_desc">Sabta ang pasidaan sa kaluwasan ug likayi ang delikadong isda.</string>
+    <string name="home_subtitle">Pag-ila sa Isda ug Kaalam sa Pagkaon sa Isla sa Olango</string>
+    <string name="home_cta_identify">Ilha ang Isda</string>
+    <string name="home_cta_guide">Tan-awa ang Giya</string>
+    <string name="home_safety_title">Kaalam Base sa Klase Lamang</string>
+    <string name="home_safety_body">Ang EdibleFin dili makasulti kon presko ba, luwas, o maayo ang pagka-andam niini nga isda.</string>
+
+    <!-- Identify & Result -->
+    <string name="identify_title">Ilha ang Isda</string>
+    <string name="identify_capture">Ablihi ang Camera</string>
+    <string name="identify_capture_btn">Kuha og hulagway</string>
+    <string name="identify_shutter">Kuha og Hulagway</string>
+    <string name="identify_cancel_camera">Kansela</string>
+    <string name="identify_upload">Pili sa Gallery</string>
+    <string name="identify_upload_btn">Pili og hulagway</string>
+    <string name="identify_run">Ilha</string>
+    <string name="identify_run_btn">Ilha ang isda</string>
+    <string name="identify_remove">Kuhaa</string>
+    <string name="identify_remove_btn">Kuhaa</string>
+    <string name="identify_tips_title">Mga Sugyot sa Hulagway</string>
+    <string name="identify_tips_body">Gamita ang hayag nga natural nga kahayag, sentro ang tibuok isda sa kilid nga hulagway, ug likayi ang silaw o magul-anong background.</string>
+    <string name="identify_tip_1_title">Natural nga Kahayag</string>
+    <string name="identify_tip_1_desc">Gamita ang hayag ug katamtaman nga adlaw ug likayi ang mapait nga anino.</string>
+    <string name="identify_tip_2_title">Kilid nga Hulagway</string>
+    <string name="identify_tip_2_desc">Siguroha nga tibuok ang lawas, kapay, ug ulo sa sulod sa litrato.</string>
+    <string name="identify_tip_3_title">Limpyo nga Background</string>
+    <string name="identify_tip_3_desc">Ibutang sa patag nga lugar ug likayi ang silaw sa tubig o flashlight.</string>
+    <string name="identify_analyzing">Nag-ila sa imong telepono…</string>
+    <string name="identify_camera_denied">Gikinahanglan ang pagtugot sa camera aron makakuha og hulagway. Tugoti kini sa Settings o pili gikan sa gallery.</string>
+    <string name="identify_open_settings">Ablihi ang Settings</string>
+    <string name="identify_status_empty">Walay napili nga hulagway</string>
+    <string name="identify_status_camera">Aktibo ang camera</string>
+    <string name="identify_status_ready">Andam na ang hulagway aron mailhan</string>
+    <string name="identify_status_analyzing">Nagpadagan sa modelo sa telepono…</string>
+    <string name="result_title">Resulta sa Pag-ila</string>
+    <string name="result_your_photo">Imong Hulagway</string>
+    <string name="result_ref_photo">Reperensya</string>
+    <string name="result_unable_title">Dili Mailhan</string>
+    <string name="result_unable_body">Kini nga hulagway wala motukma sa mga suportadong klase sa isda nga adunay taas nga kasiguroan. Pangutana sa lokal nga tindero o kuha pag-usab og mas klaro nga hulagway.</string>
+    <string name="result_hazard_top3_warning">Pasidaan sa Kaluwasan: Adunay posibleng delikado nga isda (%1$s) sa top 3 nga panagna. Susiha pag-ayo sa dili pa hikapon.</string>
+    <string name="result_confidence">Kasiguroan</string>
+    <string name="result_top3">Top 3 nga Posibilidad</string>
+    <string name="result_description">Deskripsyon</string>
+    <string name="result_habitat">Pinuy-anan</string>
+    <string name="result_safety">Impormasyon sa Kaluwasan</string>
+    <string name="result_source">Tinubdan</string>
+    <string name="result_scan_another">Ilha ang Laing Isda</string>
+    <string name="result_view_full_profile">Tan-awa ang Tibuok Profile</string>
+    <string name="result_btn_more">Dugang</string>
+    <string name="result_browse_guide">Tan-awa ang Giya sa Isda</string>
+    <string name="result_tap_for_details">Pindota ang klase aron makita ang detalye</string>
+
+    <!-- Guide -->
+    <string name="guide_title">Giya sa Isda</string>
+    <string name="guide_tab_edible">Makaon</string>
+    <string name="guide_tab_hazardous">Dili Makaon</string>
+    <string name="guide_search_hint">Pangita og komon o siyentipikanhong ngalan…</string>
+    <string name="guide_clear_search">Limpyohi</string>
+    <string name="guide_empty_search">Walay nakita nga isda alang sa \"%1$s\".</string>
+    <string name="guide_local_names">Lokal nga Ngalan</string>
+    <string name="guide_back">Balik</string>
+    <string name="guide_not_found">Wala makita ang klase sa isda.</string>
+    <string name="badge_edible">Makaon</string>
+    <string name="badge_hazardous">Dili Makaon</string>
+    <string name="badge_caution">Pag-amping</string>
+    <string name="badge_caution_toxic">Makahilo</string>
+    <string name="detail_hazardous_warning_sentence">Dili irekomendar nga kan-on. Hikapa lamang uban ang grabeng pag-amping o likayi ang paghikap.</string>
+
+    <!-- About -->
+    <string name="about_headline_tag">Pag-ila sa Isda ug Kaalam sa Pagkaon sa Isla sa Olango</string>
+    <string name="about_academic_title">Usa ka Sistema nga Gipalihok sa Artificial Intelligence para sa Pag-ila sa Klase sa Isda ug Kaalam sa Pagkaon Para sa mga Turista sa Isla sa Olango, Cebu.</string>
+    <string name="about_badge_species_scope">10 ka klase | Olango</string>
+    <string name="about_badge_ai_model">Cloud CNN | Vision Model</string>
+    <string name="about_badge_database">Firestore | NoSQL Giya</string>
+    <string name="about_mission_overline">Misyon ug Katuyoan</string>
+    <string name="about_mission_title">Kaluwasan ug Kaalam sa Dagat para sa mga Turista</string>
+    <string name="about_mission_body">Ang EdibleFin nagtabang sa mga turista nga makakita og dili pamilya nga isda sa baybayon ug kagaangan sa Isla sa Olango, Cebu—naghatag og dali nga pagpangita sa klase ug klaro nga Makaon o Dili Makaon / Delikado nga kahibalo nga walay login.</string>
+    <string name="about_architecture_overline">Cloud AI Architecture</string>
+    <string name="about_architecture_title">Server-Side CNN + Firebase Firestore</string>
+    <string name="about_architecture_body">Ang mga hulagway nga gikuha pinaagi sa camera o napili sa gallery gi-preprocess sa telepono ug gipadala sa Cloud CNN API nga naglakip sa Bangus (milkfish), Tamban tuloy (Sardinella longiceps), Danggit (rabbitfish), Tulingan (Mackerel Tuna), Mulmul (parrotfish), Buriring (pufferfish), Gatasan (stonefish), Lionfish (Pterois spp), Taungan (Bumphead parrotfish), Mameng (Napoleon Wrasse). Ang impormasyon sa klase ug pasidaan gikan sa Firebase Firestore.</string>
+    <string name="about_conservation_overline">Pag-amping sa Dagat</string>
+    <string name="about_conservation_title">Nahiuyon sa SDG 14: Kinabuhi sa Ilawom sa Tubig</string>
+    <string name="about_conservation_body">Pinaagi sa pagtudlo sa mga bisita mahitungod sa lokal nga makaon ug delikadong isda sa Olango, ang EdibleFin nagdasig og responsableng pagbisita sa baybayon ug pagtahod sa biodiversity sa dagat.</string>
+    <string name="about_destination_overline">Sakop nga Destinasyon</string>
+    <string name="about_destination_body">Gihimo alang sa mga reef flat, seagrass bed, ug baybayon nga sagad makita sa mga manlalakbay sa palibot sa Isla sa Olango.</string>
+    <string name="about_location_desc">Isla sa Olango, Dakbayan sa Lapu-Lapu, Sugbo, Pilipinas</string>
+    <string name="about_team_overline">Pangkat sa Panukiduki ug Pagpaunlad</string>
+    <string name="about_institution">Cebu Eastern College Inc. - BS Information Technology</string>
+</resources>

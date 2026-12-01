@@ -5,7 +5,7 @@ import kotlin.math.min
 
 /**
  * Lightweight pre-inference quality check for dimensions, extreme exposure, and blur.
- * Thresholds marked VERIFY for calibration on Honor X7a photos in PHASE-4.
+ * Thresholds marked VERIFY for calibration on physical Android device photos in PHASE-4.
  */
 class ImageQualityChecker {
 
@@ -73,8 +73,8 @@ class ImageQualityChecker {
     companion object {
         private const val MIN_DIMENSION_PX = 224
         private const val SAMPLE_SIZE = 112
-        private const val MIN_LUMA = 30.0               // VERIFY on Honor X7a
-        private const val MAX_LUMA = 240.0              // VERIFY on Honor X7a
-        private const val MIN_LAPLACIAN_VARIANCE = 60.0 // VERIFY on Honor X7a
+        private const val MIN_LUMA = 30.0               // VERIFY on physical device
+        private const val MAX_LUMA = 240.0              // VERIFY on physical device
+        private const val MIN_LAPLACIAN_VARIANCE = 60.0 // VERIFY on physical device
     }
 }

@@ -19,7 +19,7 @@ Because no ready-made dataset exists for these exact local Olango Island classes
 ---
 
 ## 2. Primary Collection (Olango Island Markets & Landing Sites)
-* Capture photos with the **Honor X7a** rear camera across varied angles (`side profile`, `45-degree`, `top-down`), lighting (`bright sun`, `tarp shade`), and backgrounds (`wooden table`, `plastic crate`, `ice`, `hand-held`).
+* Capture photos with a **smartphone rear camera** across varied angles (`side profile`, `45-degree`, `top-down`), lighting (`bright sun`, `tarp shade`), and backgrounds (`wooden table`, `plastic crate`, `ice`, `hand-held`).
 * **Critical Rule:** Assign a unique `session_id` per individual fish specimen or market vendor batch (e.g., `olango_santarosa_tulingan_s04`). Never put bursts of the same fish into different splits.
 
 ---
@@ -43,7 +43,7 @@ Supplement rare hazardous classes (`buliring`, `stonefish`, `lionfish`) and add 
 | `source_type` | `olango_field` / `inaturalist` / `wikimedia` / `kaggle` / `roboflow` | Yes | Tracks origin |
 | `source_url_or_site` | `Santa Rosa Fish Landing, Olango` or URL | Yes | Audit trail |
 | `license` | `Own Photo` / `CC-BY-4.0` / `CC0` | Yes | Academic license compliance |
-| `photographer_or_author` | `Solo Developer` or iNaturalist username | Yes | Attribution tracking |
+| `photographer_or_author` | `Field Collector` or iNaturalist username | Yes | Attribution tracking |
 | `verified_by` | `Olango Vendor + FishBase` | Yes | Taxonomic verification record |
 | `notes` | `Whole fish on ice, slight glare` | Optional | Quality/edge-case notes |
 

@@ -1,10 +1,10 @@
-> **Purpose:** Firestore collections, document schemas, seed JSON for all 7 species + 2 categories, local Python Admin SDK import steps, and bundled JSON fallback format.
+> **Purpose:** Firestore collections, document schemas, seed JSON for all 10 species + 2 categories, local Python Admin SDK import steps, and bundled JSON fallback format.
 > **Owner Agent:** Data Agent
 > **Read First:** [AGENTS.md](../AGENTS.md), [CONTRACTS.md](./CONTRACTS.md), [source/README.md](./source/README.md)
 
 # DATA_MODEL.md — Firestore Schema & Seed Data
 
-Exact collection names, field names, and contracts are governed by [CONTRACTS.md](./CONTRACTS.md).
+Exact collection names, document IDs, and field names are governed by [CONTRACTS.md](./CONTRACTS.md).
 
 ---
 
@@ -14,192 +14,97 @@ Exact collection names, field names, and contracts are governed by [CONTRACTS.md
 * **Document IDs:** `edible`, `not_recommended_hazardous`
 * **Fields:** `id`, `name_en`, `name_ceb`, `description_en`, `description_ceb`
 
-### Collection `fish_species`
-* **Implemented in `android-app/app/src/main/assets/seed_fish_catalog.json` (`schema_version = 2`):**
-  * **Edible (6):** `bangus` (*Chanos chanos*), `tamban_tuloy` (*Sardinella longiceps*), `danggit` (*Siganus canaliculatus*), `tulingan` (*Euthynnus affinis*), `mulmul` (Subfamily Scaridae), `buriring` (*Arothron manilensis*, carries `caution_label_en: "Toxic"` / `caution_label_ceb: "Makahilo"` rendered on `FishDetailScreen`).
-  * **Not Recommended (Hazardous) (4):** `gatasan` (*Synanceia verrucosa* — Stonefish), `lionfish` (*Pterois volitans*), `taungan` (*Bolbometopon muricatum* — Bumphead Parrotfish, IUCN Vulnerable), `mameng` (*Cheilinus undulatus* — Napoleon Wrasse, IUCN Endangered / CITES Appendix II).
-  * *(Note: `data/firestore/seed_fish_catalog.json` and `data/scripts/seed_firestore.py` are not yet created on disk; sync them with the `assets/` v2 catalog and verify `VERIFY_BEFORE_BUILD.md` #15 alignment with `labels.txt` before Firebase seeding.)*
+### Collection `fish_species` (10 Updated Species)
+Implemented in `android-app/app/src/main/assets/seed_fish_catalog.json` (`schema_version = 2`) with bundled `res/drawable/fish_*.jpg` reference images:
+
+1. **Milkfish (`bangus`)** — *Chanos chanos* | **Edible** | Local Names: *Bangus, Awa, Sabalo (adult)* | Habitat: Coastal waters, estuaries, lagoons, and fishponds.
+2. **Indian Oil Sardine (`tamban_tuloy`)** — *Sardinella longiceps* | **Edible** | Local Names: *Tamban, Tunsoy, Hawol-hawol, Kasig* (plus *Tamban tuloy*) | Habitat: Tropical coastal waters and open seas.
+3. **Rabbitfish (`danggit`)** — *Siganus canaliculatus* *(suggested representative species)* | **Edible** | Local Names: *Danggit, Samaral, Balawis* | Habitat: Coral reefs, seagrass beds, and mangroves.
+4. **Mackerel Tuna (`tulingan`)** — *Euthynnus affinis* | **Edible** | Local Names: *Tulingan, Tulingan Puti, Kawakawa, Barilis* | Habitat: Tropical coastal and offshore waters.
+5. **Parrotfish (`mulmul`)** — Subfamily *Scaridae* | **Edible** | Local Names: *Mol-mol, Mulmol, Loro* | Habitat: Coral reefs, lagoons, and shallow marine waters.
+6. **Stonefish (`gatasan`)** — *Synanceia verrucosa* | **Not Edible (`Not Recommended (Hazardous)`)** | Local Names: *Stonefish, Bantol (regional name), Noog-noog (regional name)* | Habitat: Coral reefs, rocky bottoms, and sandy seabeds.
+7. **Lionfish (`lionfish`)** — *Pterois volitans* | **Not Edible (`Not Recommended (Hazardous)`)** | Local Names: *Lionfish, Scorpionfish (general group names vary)* | Habitat: Coral reefs, lagoons, and rocky areas.
+8. **Bumphead Parrotfish (`taungan`)** — *Bolbometopon muricatum* | **Not Edible (`Not Recommended (Hazardous)`)** | Local Names: *Mameng (usage varies), Mulmol, Loro, Puputan* | Habitat: Coral reefs, reef slopes, and lagoons. *(IUCN Red List: Vulnerable)*
+9. **Napoleon Wrasse (`mameng`)** — *Cheilinus undulatus* | **Not Edible (`Not Recommended (Hazardous)`)** | Local Names: *Mameng, Humphead Wrasse, Napoleon Fish* | Habitat: Coral reefs, reef slopes, and lagoons. *(IUCN Red List: Endangered / CITES Appendix II)*
+10. **Pufferfish (`buriring`)** — *Arothron manilensis* | **Edible** *(with `Toxic` / `Makahilo` caution badge on `FishDetailScreen`)* | Local Names: *Buriring* | Habitat: Coral reefs, seagrass beds, and coastal waters. *(Safety Note warns of heat-stable tetrodotoxin; consumption is dangerous and not recommended.)*
+
 * **Fields:** `id`, `common_name`, `local_names` (`{ceb:[], tl:[], en:[]}`), `scientific_name`, `description_en`, `description_ceb`, `habitat`, `habitat_en`, `habitat_ceb`, `safety_info_en`, `safety_info_ceb`, `category`, `caution_label_en` *(optional)*, `caution_label_ceb` *(optional)*, `model_label`, `image_asset`, `verified_source`, `updated_at`
+
+*(Note: `data/firestore/seed_fish_catalog.json` and `data/scripts/seed_firestore.py` are not yet created on disk; sync them directly from `android-app/app/src/main/assets/seed_fish_catalog.json` before Firebase seeding.)*
 
 ---
 
-## 2. Seed Data JSON (`data/firestore/seed_fish_catalog.json` & Android `assets/seed_fish_catalog.json`)
+## 2. Full Species Profiles (English Reference)
 
-> **Important:** All facts marked `VERIFY` (especially Cebuano translations and medical/toxin phrasing) must be reviewed against [source/README.md](./source/README.md) before final seeding.
+### 1. Milkfish (`bangus`)
+* **Category:** Edible | **Scientific Name:** *Chanos chanos* | **Local Names:** Bangus, Awa, Sabalo (adult)
+* **Habitat:** Coastal waters, estuaries, lagoons, and fishponds.
+* **Description:** Milkfish has an elongated, streamlined, and silvery body with a deeply forked tail. Its back is usually bluish or greenish, while its belly is silvery white. It has a relatively small mouth without teeth and feeds mainly on algae, plankton, and other small organisms.
+* **Safety Information:** Milkfish is commonly consumed in the Philippines and is generally safe when properly handled, cleaned, and thoroughly cooked. It contains numerous small bones, so extra care is needed when eating. Always ensure that the fish is fresh and properly stored to prevent foodborne illness.
 
-```json
-{
-  "schema_version": 1,
-  "fish_categories": [
-    {
-      "id": "edible",
-      "name_en": "Edible",
-      "name_ceb": "Makaon (VERIFY)",
-      "description_en": "Species generally recognized as edible. Species-level awareness only; always check freshness.",
-      "description_ceb": "Klase sa isda nga kasagarang makaon. Kaalam base sa klase lamang; susiha kanunay kon presko ba. (VERIFY)"
-    },
-    {
-      "id": "not_recommended_hazardous",
-      "name_en": "Not Recommended (Hazardous)",
-      "name_ceb": "Dili Irekomendar (Delikado) (VERIFY)",
-      "description_en": "Species known to carry potent toxins or venomous spines. Avoid handling or consumption.",
-      "description_ceb": "Klase sa isda nga adunay hilo o makasakit nga tunok. Likayi ang paghikap o pagkaon. (VERIFY)"
-    }
-  ],
-  "fish_species": [
-    {
-      "id": "mulmul",
-      "common_name": "Parrotfish",
-      "local_names": {
-        "ceb": ["Molmol", "Mulmul"],
-        "tl": ["Loro (VERIFY)"],
-        "en": ["Parrotfish"]
-      },
-      "scientific_name": "Subfamily Scarinae (family Labridae)",
-      "description_en": "Colorful reef fish with fused, beak-like teeth used to graze algae on coral reefs. Group-level class covering multiple local parrotfish species.",
-      "description_ceb": "Mabulukon nga isda sa kagaangan nga adunay ngipon nga morag sungo sa langgam. Daghang klase sa Molmol ang nasulod niini nga grupo. (VERIFY)",
-      "habitat": "Shallow coral reefs and seagrass beds around Olango Island (VERIFY).",
-      "safety_info_en": "Generally recognized as edible at the species level. Always inspect gills, eyes, and odor for freshness; EdibleFin cannot verify spoilage or ciguatera.",
-      "safety_info_ceb": "Kasagarang makaon base sa klase. Susiha kanunay ang hasang, mata, ug baho kon presko ba; dili masusi sa EdibleFin kon daot o adunay hilo. (VERIFY)",
-      "category": "Edible",
-      "model_label": "mulmul",
-      "image_asset": "fish_mulmul",
-      "verified_source": "FishBase vernacular; NFRDI parrotfish (Molmol) stock assessment",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "tulingan",
-      "common_name": "Bullet Tuna",
-      "local_names": {
-        "ceb": ["Tulingan", "Bodboron (VERIFY)"],
-        "tl": ["Tulingan"],
-        "en": ["Bullet Tuna", "Frigate Tuna (related)"]
-      },
-      "scientific_name": "Auxis rochei",
-      "description_en": "Small, streamlined dark-fleshed tuna (family Scombridae). In local markets, the name Tulingan may also cover closely related small tunas such as Auxis thazard.",
-      "description_ceb": "Gamay ug paspas nga isda sa pamilyang tuna. Sa lokal nga merkado, ang ngalang Tulingan mahimong maglakip sa susamang gagmay nga tuna sama sa Auxis thazard. (VERIFY)",
-      "habitat": "Coastal and offshore pelagic waters around Cebu (VERIFY).",
-      "safety_info_en": "Scombridae caution (VERIFY): Dark-fleshed tunas can accumulate histamine rapidly if left unchilled or improperly stored. Keep cold and verify freshness.",
-      "safety_info_ceb": "Pasidaan sa Scombridae (VERIFY): Ang mga tuna dali makapundo og histamine kon dili mabugnawan dayon. Siguroha nga presko ug maayo ang pagkatipig. (VERIFY)",
-      "category": "Edible",
-      "model_label": "tulingan",
-      "image_asset": "fish_tulingan",
-      "verified_source": "FishBase Cebuano vernacular (Auxis rochei); Scombridae storage note VERIFY",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "tanigue",
-      "common_name": "Narrow-barred Spanish Mackerel",
-      "local_names": {
-        "ceb": ["Tangigue (VERIFY with Olango vendors)", "Tanguigue (VERIFY)"],
-        "tl": ["Tanigue"],
-        "en": ["Spanish Mackerel", "King Mackerel (local usage)"]
-      },
-      "scientific_name": "Scomberomorus commerson",
-      "description_en": "Elongated, silvery pelagic mackerel (family Scombridae) with vertical dark wavy bars along the sides. Can visually resemble Tulingan in partial views.",
-      "description_ceb": "Taas ug pilaknon nga isda sa lawod nga adunay mga pinatindog nga itom nga linya sa kilid. Mahimong masaypan nga Tulingan kon dili klaro ang hulagway. (VERIFY)",
-      "habitat": "Coastal reefs, channels, and open pelagic waters (VERIFY).",
-      "safety_info_en": "Scombridae caution (VERIFY): Like other Scombridae species, improper storage without ice can trigger histamine buildup. Always verify freshness before purchase.",
-      "safety_info_ceb": "Pasidaan sa Scombridae (VERIFY): Sama sa ubang isda niini nga pamilya, mahimong makapundo og histamine kon walay yelo. Susiha kon presko ba. (VERIFY)",
-      "category": "Edible",
-      "model_label": "tanigue",
-      "image_asset": "fish_tanigue",
-      "verified_source": "FishBase Tagalog vernacular (Scomberomorus commerson); Cebuano name VERIFY",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "bangus",
-      "common_name": "Milkfish",
-      "local_names": {
-        "ceb": ["Bangus"],
-        "tl": ["Bangus"],
-        "en": ["Milkfish"]
-      },
-      "scientific_name": "Chanos chanos",
-      "description_en": "Silvery, streamlined fish with a deeply forked tail and smooth, toothless mouth. Widely farmed and sold across Cebu markets.",
-      "description_ceb": "Pilaknon nga isda nga adunay lawom nga pikas sa ikog ug walay ngipon nga baba. Komon kaayo sa mga merkado sa Cebu. (VERIFY)",
-      "habitat": "Brackish fishponds, estuaries, and coastal waters (VERIFY).",
-      "safety_info_en": "Generally recognized as edible when fresh. Contains numerous fine intramuscular bones; check freshness visually.",
-      "safety_info_ceb": "Kasagarang makaon kon presko. Adunay daghang gagmay nga bukog; susiha kon presko sa dili pa paliton. (VERIFY)",
-      "category": "Edible",
-      "model_label": "bangus",
-      "image_asset": "fish_bangus",
-      "verified_source": "FishBase (Chanos chanos)",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "buliring",
-      "common_name": "Pufferfish",
-      "local_names": {
-        "ceb": ["Buliring", "Buriring", "Butiti (VERIFY)"],
-        "tl": ["Butete"],
-        "en": ["Pufferfish", "Blowfish"]
-      },
-      "scientific_name": "Family Tetraodontidae (VERIFY exact local species)",
-      "description_en": "Round-bodied marine fish capable of inflating with water or air when threatened, with four fused beak-like teeth.",
-      "description_ceb": "Lingin og lawas nga isda nga moburot kon mahulga ug adunay upat ka dagkong ngipon. (VERIFY)",
-      "habitat": "Shallow coral reefs, seagrass beds, and sandy bottoms (VERIFY).",
-      "safety_info_en": "NOT RECOMMENDED (HAZARDOUS): Pufferfish can carry a potent toxin (tetrodotoxin) in organs, skin, and flesh that is NOT destroyed by cooking (VERIFY wording).",
-      "safety_info_ceb": "DILI IREKOMENDAR (DELIKADO): Ang buliring mahimong adunay kusog nga hilo sa sulod ug panit nga dili mawala bisan lutoon. Ayaw pagkaon. (VERIFY)",
-      "category": "Not Recommended (Hazardous)",
-      "model_label": "buliring",
-      "image_asset": "fish_buliring",
-      "verified_source": "VERIFY exact Tetraodontidae species on Olango + toxin wording",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "stonefish",
-      "common_name": "Stonefish",
-      "local_names": {
-        "ceb": ["Bantol (VERIFY)", "Lupo (VERIFY)"],
-        "tl": ["Lupo (VERIFY)"],
-        "en": ["Reef Stonefish", "Stonefish"]
-      },
-      "scientific_name": "Genus Synanceia",
-      "description_en": "Heavily camouflaged, bumpy bottom-dwelling fish resembling encrusted rock or coral rubble.",
-      "description_ceb": "Isda nga nagpuyo sa ilawom nga morag bato o guba nga kagaangan ang hitsura tungod sa camouflage niini. (VERIFY)",
-      "habitat": "Shallow coral rubble, rocky tide pools, and sandy reef flats (VERIFY).",
-      "safety_info_en": "NOT RECOMMENDED (HAZARDOUS): Possesses venomous dorsal fin spines capable of delivering severe, painful stings. Do not touch or step on (VERIFY wording).",
-      "safety_info_ceb": "DILI IREKOMENDAR (DELIKADO): Adunay makahilong tunok sa likod nga makahatag og grabeng kasakit kon matunokan o mahikapan. (VERIFY)",
-      "category": "Not Recommended (Hazardous)",
-      "model_label": "stonefish",
-      "image_asset": "fish_stonefish",
-      "verified_source": "FishBase Genus Synanceia; Cebuano vernacular & venom wording VERIFY",
-      "updated_at": "2026-11-25T00:00:00Z"
-    },
-    {
-      "id": "lionfish",
-      "common_name": "Lionfish",
-      "local_names": {
-        "ceb": ["Lalong (VERIFY)", "Lionfish"],
-        "tl": ["Lionfish"],
-        "en": ["Lionfish", "Turkeyfish"]
-      },
-      "scientific_name": "Genus Pterois",
-      "description_en": "Strikingly striped reef fish with long, fan-like pectoral fins and prominent needle-like dorsal spines.",
-      "description_ceb": "Isda sa kagaangan nga adunay mga guhit-guhit ug taas nga mga kapay nga puno sa talinis nga tunok. (VERIFY)",
-      "habitat": "Coral reefs, ledges, and rocky crevices (VERIFY).",
-      "safety_info_en": "NOT RECOMMENDED (HAZARDOUS): Long venomous fin spines can cause painful stings even after the fish is dead. Avoid bare-handed handling (VERIFY wording).",
-      "safety_info_ceb": "DILI IREKOMENDAR (DELIKADO): Ang iyang mga tunok adunay hilo nga makasakit bisan patay na ang isda. Ayaw hikapa og walay proteksyon. (VERIFY)",
-      "category": "Not Recommended (Hazardous)",
-      "model_label": "lionfish",
-      "image_asset": "fish_lionfish",
-      "verified_source": "FishBase Genus Pterois; Cebuano vernacular & venom wording VERIFY",
-      "updated_at": "2026-11-25T00:00:00Z"
-    }
-  ]
-}
-```
+### 2. Indian Oil Sardine (`tamban_tuloy`)
+* **Category:** Edible | **Scientific Name:** *Sardinella longiceps* | **Local Names:** Tamban tuloy, Tamban, Tunsoy, Hawol-hawol, Kasig (names vary)
+* **Habitat:** Tropical coastal waters and open seas.
+* **Description:** This fish has a slender, elongated, and silvery body with a bluish upper surface. It has a forked tail, a relatively large eye, and a distinctive dark marking near the gill cover. It feeds mainly on phytoplankton and small crustaceans.
+* **Safety Information:** Indian oil sardines are generally safe for human consumption when fresh and properly cooked. They are commonly prepared by frying, drying, smoking, and canning. Proper refrigeration is important because sardines can deteriorate quickly after being caught.
+
+### 3. Rabbitfish (`danggit`)
+* **Category:** Edible | **Scientific Name:** *Siganus canaliculatus* *(suggested representative species)* | **Local Names:** Danggit, Samaral, Balawis
+* **Habitat:** Coral reefs, seagrass beds, and mangroves.
+* **Description:** Rabbitfish have an oval-shaped, laterally compressed body with a small mouth and relatively pointed snout. Their coloration varies depending on the species, but many have brown, greenish, or yellowish bodies with spots or markings. They feed mainly on algae and seagrasses.
+* **Safety Information:** Rabbitfish are commonly eaten in the Philippines, particularly as dried fish known as danggit. However, their dorsal, pelvic, and anal fin spines can cause painful puncture wounds. Handle carefully during cleaning and preparation. Proper cooking is recommended before consumption.
+
+### 4. Mackerel Tuna (`tulingan`)
+* **Category:** Edible | **Scientific Name:** *Euthynnus affinis* | **Local Names:** Tulingan, Tulingan Puti, Kawakawa, Barilis
+* **Habitat:** Tropical coastal and offshore waters.
+* **Description:** Mackerel tuna has a streamlined, muscular body with a pointed head, dark bluish upper surface, and silvery underside. Its back has distinctive dark wavy markings. It belongs to the tuna and mackerel family and is an active predator that feeds on smaller fish, squid, and crustaceans.
+* **Safety Information:** Mackerel tuna is commonly consumed and can be prepared through grilling, frying, smoking, and cooking in soups. However, tuna and other scombroid fish can develop histamine when improperly stored. Histamine is not destroyed by cooking, so proper chilling immediately after catching is essential.
+
+### 5. Parrotfish (`mulmul`)
+* **Category:** Edible | **Scientific Name:** Subfamily *Scaridae* | **Local Names:** Mol-mol, Mulmol, Loro
+* **Habitat:** Coral reefs, lagoons, and shallow marine waters.
+* **Description:** Parrotfish are recognized by their colorful bodies and distinctive beak-like mouths formed by fused teeth. Their mouth resembles a parrot's beak, which helps them scrape algae from coral surfaces. Their body coloration varies considerably depending on the species and stage of development.
+* **Safety Information:** Some parrotfish species are consumed in coastal communities. However, certain reef fish can carry ciguatoxins, which cause ciguatera fish poisoning. The risk depends on species, location, and local reef conditions. Proper cooking does not destroy ciguatoxins. Avoid eating fish from areas with known ciguatera warnings.
+
+### 6. Stonefish (`gatasan`)
+* **Category:** Not Edible (`Not Recommended (Hazardous)`) | **Scientific Name:** *Synanceia verrucosa* | **Local Names:** Stonefish, Bantol (regional name), Noog-noog (regional name)
+* **Habitat:** Coral reefs, rocky bottoms, and sandy seabeds.
+* **Description:** Stonefish have rough, irregular, and heavily textured bodies that resemble rocks. Their coloration can be brown, gray, or mottled, allowing them to camouflage themselves in their surroundings. They possess strong venomous dorsal fin spines that act as a defense mechanism against predators.
+* **Safety Information:** Stonefish are extremely dangerous because their dorsal spines contain potent venom. Accidental contact can cause intense pain, swelling, tissue damage, and potentially life-threatening complications. Never touch or attempt to handle a stonefish. In case of a suspected sting, seek immediate emergency medical attention. Hot-water immersion may be used as first aid while obtaining medical care, following medical guidance.
+
+### 7. Lionfish (`lionfish`)
+* **Category:** Not Edible (`Not Recommended (Hazardous)`) | **Scientific Name:** *Pterois volitans* | **Local Names:** Lionfish, Scorpionfish (general group names vary)
+* **Habitat:** Coral reefs, lagoons, and rocky areas.
+* **Description:** Lionfish have distinctive reddish-brown and white vertical stripes, large fan-like pectoral fins, and long, separated dorsal spines. Their appearance makes them easily recognizable among reef fish. They feed on smaller fish, shrimp, and other small marine animals.
+* **Safety Information:** Lionfish have venomous spines located on their dorsal, pelvic, and anal fins. Their stings can cause severe pain, swelling, and other medical complications. However, their flesh itself is not venomous. Lionfish are eaten in some regions after careful removal of venomous spines and proper handling.
+
+### 8. Bumphead Parrotfish (`taungan`)
+* **Category:** Not Edible (`Not Recommended (Hazardous)`) | **Scientific Name:** *Bolbometopon muricatum* | **Local Names:** Mameng (usage varies), Mulmol, Loro, Puputan
+* **Habitat:** Coral reefs, reef slopes, and lagoons.
+* **Description:** The bumphead parrotfish is the largest species of parrotfish. It has a large, thick body, a distinctive bulbous forehead, and a beak-like mouth. Adults usually have grayish-green or dark green coloration. They feed on algae, coral material, and other organisms found on reef surfaces.
+* **Safety Information:** Bumphead parrotfish are not inherently poisonous. However, they are classified as Vulnerable (VU) on the IUCN Red List, with a decreasing population trend. They are particularly vulnerable to overfishing because of their slow population recovery and long generation time.
+
+### 9. Napoleon Wrasse (`mameng`)
+* **Category:** Not Edible (`Not Recommended (Hazardous)`) | **Scientific Name:** *Cheilinus undulatus* | **Local Names:** Mameng, Humphead Wrasse, Napoleon Fish
+* **Habitat:** Coral reefs, reef slopes, and lagoons.
+* **Description:** Napoleon wrasse is a large reef fish recognized by its prominent forehead hump, thick lips, and large body. Adults typically have greenish, bluish, or grayish coloration. It is one of the largest species in the wrasse family and can grow to more than two meters in length.
+* **Safety Information:** Napoleon wrasse is not inherently venomous. However, it is classified as Endangered (EN) on the IUCN Red List and is listed under Appendix II of CITES. Large reef fish can also present ciguatera poisoning risks depending on their location and feeding environment.
+
+### 10. Pufferfish (`buriring`)
+* **Category:** Edible *(flagged `Toxic` / `Makahilo` on Detail)* | **Scientific Name:** *Arothron manilensis* | **Local Names:** Buriring
+* **Habitat:** Coral reefs, seagrass beds, and coastal waters.
+* **Description:** A small-sized pufferfish with a rounded body, brownish or greenish-gray upper surface, whitish belly, and several narrow dark stripes along its body. Its skin is covered with small prickles, and it can inflate its body when threatened.
+* **Safety Information:** This species is considered poisonous to eat and may contain tetrodotoxin, a powerful neurotoxin that can cause numbness, paralysis, breathing difficulties, and death. Ordinary cooking, boiling, or frying cannot reliably destroy the toxin. Although Buriring is traditionally consumed in some communities, consumption is dangerous and not recommended.
 
 ---
 
 ## 3. Importing Seed Data into Cloud Firestore (Free Tier, Windows Laptop)
-Two zero-cost ways to import `data/firestore/seed_fish_catalog.json`:
+Two zero-cost ways to import `seed_fish_catalog.json`:
 1. **Recommended (Repeatable & Fast): Python Admin SDK Script (`data/scripts/seed_firestore.py`)**
    * Download a Service Account JSON from **Firebase Console → Project Settings → Service Accounts → Generate new private key**. Save it locally outside Git (e.g., `data/secrets/serviceAccountKey.json`, gitignored).
    * Run once from Windows PowerShell (`python data/scripts/seed_firestore.py`).
 2. **Alternative (No Python Setup): Manual Firebase Console Entry**
-   * Create `fish_categories` (2 docs) and `fish_species` (7 docs) manually in the Firestore Data tab using exact document IDs above.
+   * Create `fish_categories` (2 docs) and `fish_species` (10 docs) manually in the Firestore Data tab using exact document IDs above.
 
 ### Commented Python Seeder Skeleton (`data/scripts/seed_firestore.py`)
 
@@ -212,7 +117,7 @@ import firebase_admin
 from firebase_admin import credentials, firestore
 
 KEY_PATH = Path("data/secrets/serviceAccountKey.json")
-SEED_PATH = Path("data/firestore/seed_fish_catalog.json")
+SEED_PATH = Path("android-app/app/src/main/assets/seed_fish_catalog.json")
 
 def main():
     cred = credentials.Certificate(str(KEY_PATH))
@@ -229,7 +134,7 @@ def main():
         db.collection("fish_species").document(sp["id"]).set(sp)
         print(f"Upserted fish_species/{sp['id']}")
 
-    print("Done seeding 2 categories and 7 species.")
+    print(f"Done seeding {len(payload['fish_categories'])} categories and {len(payload['fish_species'])} species.")
 
 if __name__ == "__main__":
     main()

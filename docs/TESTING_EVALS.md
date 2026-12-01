@@ -1,4 +1,4 @@
-> **Purpose:** Unit tests, Compose UI tests, build/lint verification status, manual test cases, unseen market field-test protocol, and Honor X7a performance checks.
+> **Purpose:** Unit tests, Compose UI tests, build/lint verification status, manual test cases, unseen market field-test protocol, and Android device performance checks.
 > **Owner Agent:** QA Agent
 > **Read First:** [AGENTS.md](../AGENTS.md), [CONTRACTS.md](./CONTRACTS.md), [ML_PIPELINE.md](./ML_PIPELINE.md), [ANDROID_CLIENT.md](./ANDROID_CLIENT.md)
 
@@ -27,7 +27,7 @@ All ML acceptance targets (`>= 85%` accuracy, `>= 0.83` macro F1, `0%` Hazardous
 
 ---
 
-## 2. Manual Test Cases (Honor X7a, Android 14)
+## 2. Manual Test Cases (Physical Android Device, Android 14)
 
 | ID | Screen / Area | Steps | Expected Result |
 | :--- | :--- | :--- | :--- |
@@ -41,7 +41,7 @@ All ML acceptance targets (`>= 85%` accuracy, `>= 0.83` macro F1, `0%` Hazardous
 | **TC-08** | Blurry / Dark Gate | Capture lens-covered dark photo or shaken blurry photo | Displays soft quality warning offering **Retake** or **Identify Anyway**. |
 | **TC-09** | Permission Denied | Deny `CAMERA` permission twice | Shows rationale, **Open Settings** shortcut, and working **Upload Photo** option. |
 | **TC-10** | First Launch Offline | Fresh install → enable Airplane Mode → launch app → open `Guide` & `Home` | `Guide` & `Home` load all bundled species from `seed_fish_catalog.json` cleanly on first launch; TFLite runs offline once `.tflite` is bundled. |
-| **TC-11** | Golden Parity | Run 5 golden test vectors from `ML_PIPELINE.md` on Honor X7a | Top-1 matches Colab `.tflite` on 5/5 images; probability delta `< 0.02`. |
+| **TC-11** | Golden Parity | Run 5 golden test vectors from `ML_PIPELINE.md` on physical Android device | Top-1 matches Colab `.tflite` on 5/5 images; probability delta `< 0.02`. |
 | **TC-12** | Accessibility | Enable TalkBack → inspect `Result` badges, `SegmentedPillTabs`, and buttons | Spoken labels describe fish photo and edibility status; `Role.Tab` selected states read aloud; touch targets $\ge 48\text{dp}$. |
 | **TC-13** | Theme Mode Switch | Navigate to `Settings` → `Theme` → toggle `Light`, `Dark`, `Automatic` | Entire UI palette and transparent `FishPlaceholderImage` switch immediately; persisted across restarts. |
 | **TC-14** | Nav Bar Return Motion | From `Settings`, open `Languages`, `Theme`, or `About` → tap back arrow | Subscreen pops out; `FloatingBottomBar` and `Settings` appear together smoothly (`BottomBarEnterDelayMs = 200`). |
@@ -53,7 +53,7 @@ All ML acceptance targets (`>= 85%` accuracy, `>= 0.83` macro F1, `0%` Hazardous
 
 ## 3. Unseen Market Field-Test Protocol *(Pending Phase 5)*
 1. After locking `ediblefin_mobilenetv2_v1.tflite`, visit an Olango Island market/landing site and photograph **3–5 brand-new specimens per available species** (never seen in train/val/test).
-2. Scan each photo on the **Honor X7a** using the release APK and record every trial in the log below:
+2. Scan each photo on a **physical Android device** using the release APK and record every trial in the log below:
 
 | Field ID | Market Site | Lighting / Surface | Actual Species (Vendor + Visual) | Top-1 Predicted | Confidence | Top-3 Included Actual? | Latency (ms) | Pass / Fail |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -61,7 +61,7 @@ All ML acceptance targets (`>= 85%` accuracy, `>= 0.83` macro F1, `0%` Hazardous
 
 ---
 
-## 4. Honor X7a Performance Checks *(Pending Phase 5)*
+## 4. Physical Android Device Performance Checks *(Pending Phase 5)*
 * **Inference Latency:** Record cold first-scan latency (`< 500 ms` target) and 10-scan warm average (`< 250 ms` target) via `SystemClock.elapsedRealtime()`.
 * **Memory (Android Studio Profiler):** Run 15 consecutive CameraX captures + classifications; confirm Java/Native heap stays `< 220 MB` with zero `OutOfMemoryError` or bitmap leaks.
 * **Battery & Thermal:** Run 20 continuous scans over ~5 minutes and confirm minimal battery drain (`< 3%`) and no thermal throttling warning.

@@ -8,8 +8,8 @@ All notable changes to EdibleFin are documented in this file using [Keep a Chang
 
 ## [Unreleased]
 ### Added
-- **Android Studio Setup Guide:** Created [docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md) with Windows 11 installation, SDK Platform API 36 & JDK configuration, opening `android-app/`, USB & wireless Honor X7a debugging, emulator setup, Gradle CLI commands, and troubleshooting.
-- **Multi-Agent Governance & Blueprints:** Added [README.md](./README.md), [AGENTS.md](./AGENTS.md), [skills.md](./skills.md), [CONTRIBUTING.md](./CONTRIBUTING.md), [ROADMAP.md](./ROADMAP.md), [BACKLOG_V2.md](./BACKLOG_V2.md), [docs/CONTRACTS.md](./docs/CONTRACTS.md), technical specs (`docs/*.md`), ADRs (`ADR-0001`–`ADR-0009`), and ordered phase guides (`PHASE-1`–`PHASE-5`).
+- **Android Studio Setup Guide:** Created [docs/ANDROID_STUDIO_SETUP.md](./docs/ANDROID_STUDIO_SETUP.md) with Windows 11 installation, SDK Platform API 36 & JDK configuration, opening `android-app/`, USB & wireless physical device debugging, emulator setup, Gradle CLI commands, and troubleshooting.
+- **Project Governance & Blueprints:** Added [README.md](./README.md), [AGENTS.md](./AGENTS.md), [skills.md](./skills.md), [CONTRIBUTING.md](./CONTRIBUTING.md), [ROADMAP.md](./ROADMAP.md), [docs/CONTRACTS.md](./docs/CONTRACTS.md), technical specs (`docs/*.md`), ADRs (`ADR-0001`–`ADR-0009`), and ordered phase guides (`PHASE-1`–`PHASE-5`).
 - **Android App Project (`android-app/`):**
   - Gradle 8.10.2 / AGP 8.7.3 / Kotlin 2.0.21 project with version catalog (`gradle/libs.versions.toml`), `.env.example`-backed `BuildConfig`, conditional `google-services` plugin application, `noCompress += "tflite"`, and R8/ProGuard keep rules (`app/proguard-rules.pro`).
   - Manual DI (`AppContainer` / `DefaultAppContainer`) in `EdibleFinApp`, `MainActivity` (`ComponentActivity` + `installSplashScreen()` + `enableEdgeToEdge()`), and `Theme.EdibleFin.Starting` splash screen (`#F3F3F3` light / `#121212` dark).
@@ -27,9 +27,9 @@ All notable changes to EdibleFin are documented in this file using [Keep a Chang
 - Removed skeleton loading from `GuideScreen`, `FishDetailScreen`, `ResultScreen`, tab switches, and pull-to-refresh, retaining only the single cold-start shimmer row on `HomeScreen`.
 - Fixed `SegmentedPillTabs` pill width to 50% of inner track width with live `HorizontalPager` `indicatorBias` tracking, `Role.Tab` semantics, and non-wrapping `FlowRow` status chips inside `FishCard`.
 - Scoped *Buriring* `Toxic` / `Makahilo` caution chip exclusively to `FishDetailScreen` (removed from Home and Guide cards).
-- Removed the Research & Development team card from `AboutScreen` to align with solo-developer governance rules.
+- Removed the Research & Development team card from `AboutScreen`.
 - Split Home hero headline across two lines (*"Know your fish.\nKnow what's safe."* / *"Ilha imong isda.\nIlha ang luwas."*), balanced Guide empty search icon spacing (`padding(bottom = 8.dp)`), and synchronized `FloatingBottomBar` return fade-in (`NavMotion.BottomBarEnterDelayMs = 200`, `BottomBarEnterDurationMs = 200`) with `SettingsScreen` pop transitions.
-- Synchronized all project Markdown files (`README.md`, `ROADMAP.md`, `CONTRIBUTING.md`, and `docs/*.md`) with actual codebase and asset state on disk.
+- Modernized [README.md](./README.md) with a 10-species dataset summary, confirmed bilingual mandatory disclaimers, and a tabular Repository Map; removed the deferred backlog file and synchronized all Markdown documentation with the 10-species catalog and generic device terminology.
 
 ## [0.1.0]
 ### Added

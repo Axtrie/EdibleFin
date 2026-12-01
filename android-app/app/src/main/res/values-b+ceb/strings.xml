@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- VERIFY: Review all Cebuano/Bisaya translations with a native speaker before release -->
-<!-- VERIFY: Confirm Android values-b+ceb BCP-47 folder resolution on Honor X7a (API 34) and API 26 -->
+<!-- VERIFY: Confirm Android values-b+ceb BCP-47 folder resolution on Android 14 and API 26 -->
 <resources>
     <string name="app_name">EdibleFin</string>
 

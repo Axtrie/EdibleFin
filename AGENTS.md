@@ -13,7 +13,7 @@ Every AI coding agent (`Android`, `ML`, `Data`, `QA`) operates in its own isolat
 2. **100% On-Device Inference:** Classification runs locally on Android using **TensorFlow Lite (`Interpreter` + Support Library)**. Do **not** propose or build cloud inference, Hugging Face Spaces, Cloud Run, Firebase Functions, or any backend server.
 3. **Database:** **Cloud Firestore (Spark / free plan)** used **read-only** by the Android app, paired with a bundled JSON fallback (`assets/seed_fish_catalog.json`) and bundled species drawables. Do **not** introduce SQLite/Room as the primary database or Firebase Cloud Storage.
 4. **Free Tiers Only:** Zero credit cards, zero billing accounts, zero paid plans. Flag anything requiring billing immediately.
-5. **Solo Developer:** One undergraduate student on Windows 11 (16 GB RAM) + Honor X7a (Android 14, 6 GB RAM) + Colab/Kaggle free GPUs. Agent roles in [skills.md](./skills.md) are for isolated AI coding assistants operated by the solo developer—never invent human team roles.
+5. **Development Environment:** Built on Windows 11 (16 GB RAM) + physical Android 14 test hardware + Colab/Kaggle free GPUs. Agent roles in [skills.md](./skills.md) are for isolated AI coding assistants—never invent human team roles.
 6. **No Schedule / No Dates:** Never write timelines, week plans, sprints, deadlines, or calendar dates anywhere (including `CHANGELOG.md`, `ROADMAP.md`, and phase files). Use ordered steps and dependencies only.
 7. **Development-Only Scope:** Do **not** generate thesis chapters, academic surveys, statistical tests, or manuscript diagrams. Build only the app, ML model, and data assets.
 8. **Languages:** English UI + Cebuano/Bisaya support via Android string resources and dual-language Firestore/JSON fields (`_en` and `_ceb`).
@@ -23,8 +23,8 @@ Every AI coding agent (`Android`, `ML`, `Data`, `QA`) operates in its own isolat
 ---
 
 ## 2. Hard Scope Limits
-- Supported classes are fixed to the **7 fish species + 1 `unknown_not_in_dataset` class** defined in [docs/CONTRACTS.md](./docs/CONTRACTS.md).
-- Edibility categories are strictly **`Edible`** and **`Not Recommended (Hazardous)`**.
+- Supported dataset covers the local coastal/reef fish catalog defined in [docs/DATA_MODEL.md](./docs/DATA_MODEL.md) and the model classes governed by [docs/CONTRACTS.md](./docs/CONTRACTS.md) (plus `unknown_not_in_dataset` rejection).
+- Edibility categories are strictly **`Edible`** and **`Not Recommended (Hazardous)`** (shown as **`Not Edible`** in Guide tabs).
 - Species-level awareness only: **never** claim freshness, spoilage, ciguatera, contamination, allergen, or disease detection, and **never** include cooking instructions or medical advice.
 - Zero ads, zero monetization, zero analytics/telemetry SDKs, zero persistent saving of user-captured photos.
 
@@ -42,7 +42,7 @@ Every AI coding agent (`Android`, `ML`, `Data`, `QA`) operates in its own isolat
 
 | Agent | Exclusive Owned Paths (Write Access) | Read-Only Inputs | Shared Append/Propose Only |
 | :--- | :--- | :--- | :--- |
-| **Android Agent** | `/android-app/**`, `/docs/ANDROID_CLIENT.md`, `/docs/INTEGRATION.md`, `/docs/RELEASE_PLAYBOOK.md` | `/docs/CONTRACTS.md`, `/docs/DATA_MODEL.md`, `/docs/PRODUCT.md`, `/docs/TECH_STACK.md` | `/docs/CONTRACTS.md`, `/docs/VERIFY_BEFORE_BUILD.md`, `/CHANGELOG.md` |
+| **Android Agent** | `/android-app/**`, `/docs/ANDROID_CLIENT.md`, `/docs/ANDROID_STUDIO_SETUP.md`, `/docs/INTEGRATION.md`, `/docs/RELEASE_PLAYBOOK.md` | `/docs/CONTRACTS.md`, `/docs/DATA_MODEL.md`, `/docs/PRODUCT.md`, `/docs/TECH_STACK.md` | `/docs/CONTRACTS.md`, `/docs/VERIFY_BEFORE_BUILD.md`, `/CHANGELOG.md` |
 | **ML Agent** | `/ml-model/**`, `/docs/ML_PIPELINE.md`, `/docs/DATASET.md` | `/docs/CONTRACTS.md`, `/docs/source/README.md` | `/docs/CONTRACTS.md`, `/docs/VERIFY_BEFORE_BUILD.md`, `/CHANGELOG.md` |
 | **Data Agent** | `/data/**`, `/docs/DATA_MODEL.md`, `/docs/SECURITY_PRIVACY.md`, `/docs/source/README.md` | `/docs/CONTRACTS.md`, `/docs/PRODUCT.md` | `/docs/CONTRACTS.md`, `/docs/VERIFY_BEFORE_BUILD.md`, `/CHANGELOG.md` |
 | **QA Agent** | `/docs/TESTING_EVALS.md`, `/android-app/app/src/test/**`, `/android-app/app/src/androidTest/**` | All `/docs/**`, `/ROADMAP.md` | `/docs/VERIFY_BEFORE_BUILD.md`, `/CHANGELOG.md` |

@@ -76,7 +76,7 @@ class LanguageManager(
         /**
          * Builds locale-configured Android [Resources] for [language] so Composable text
          * components resolve `values/strings.xml` vs `values-b+ceb/strings.xml` dynamically.
-         * VERIFY: Confirm createConfigurationContext with Locale.forLanguageTag("ceb") on Honor X7a (API 34) & API 26.
+         * VERIFY: Confirm createConfigurationContext with Locale.forLanguageTag("ceb") on Android 14 & API 26.
          */
         fun localizedResources(baseContext: Context, language: Language): Resources {
             val locale = Locale.forLanguageTag(language.tag)

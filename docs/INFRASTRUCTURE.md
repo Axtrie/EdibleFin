@@ -25,5 +25,5 @@ EdibleFin runs strictly at **$0 cost** with zero credit cards or billing account
 * **Firebase Cloud Functions / Cloud Run:** Excluded (require Blaze billing and violate 100% on-device inference decision).
 * **Hugging Face Spaces / Any Cloud Inference API:** Excluded by final decision (100% on-device TFLite inference only).
 * **Firebase Authentication:** Excluded by final decision (zero login/accounts).
-* **Google Play Console Distribution:** Excluded ($25 USD one-time fee, `VERIFY`); APK is installed directly on the Honor X7a via USB/sideloading.
+* **Google Play Console Distribution:** Excluded ($25 USD one-time fee, `VERIFY`); APK is installed directly on target Android hardware via USB/sideloading.
 * **Google Play Integrity / App Check Enforcement:** Excluded because Play Integrity requires Play Console linking (`$25` fee, `VERIFY`) for non-debug release builds.

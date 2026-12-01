@@ -12,14 +12,14 @@ All tensor shapes, class order (`labels.txt`), normalization formulas, and thres
 
 ## 1. Model Architecture Trade-Off & Recommendation
 
-| Candidate | Approx. Params | TFLite FP16 Size | Honor X7a CPU Speed | Small-Dataset Transfer Fit | Decision |
+| Candidate | Approx. Params | TFLite FP16 Size | Android CPU Speed | Small-Dataset Transfer Fit | Decision |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Small Custom CNN (from scratch)** | ~1–2M | ~4–8 MB | Fast | Poor — overfits badly at 150–300 imgs/class | Reject |
-| **EfficientNet-Lite0** | ~4.7M | ~6–8 MB | Moderate (~110–180 ms) | Good, slightly slower on budget ARM CPUs | Alternative |
+| **EfficientNet-Lite0** | ~4.7M | ~6–8 MB | Moderate (~110–180 ms) | Good, slightly slower on mid-range ARM CPUs | Alternative |
 | **MobileNetV3-Large** | ~5.4M | ~7 MB | Fast | Good, Hard-Swish can add quantization edge cases | Alternative |
 | **MobileNetV2 (`alpha=1.0`, ImageNet)** | **~3.5M** | **~4.5–5 MB** | **Fast (`< 120 ms`)** | **Best convergence, stability & TFLite support** | **Recommended (`ADR-0007`)** |
 
-**Justification:** MobileNetV2 is a Convolutional Neural Network (CNN) built on depthwise separable convolutions and inverted residual blocks—preserving `"CNN-based classification"` while keeping APK size and Honor X7a latency tiny.
+**Justification:** MobileNetV2 is a Convolutional Neural Network (CNN) built on depthwise separable convolutions and inverted residual blocks—preserving `"CNN-based classification"` while keeping APK size and on-device latency tiny.
 
 ---
 

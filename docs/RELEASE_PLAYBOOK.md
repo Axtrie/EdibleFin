@@ -1,8 +1,8 @@
-> **Purpose:** Step-by-step guide to build, sign with a local keystore, install on the Honor X7a, and run pre-release checks (zero Play Store assumptions).
+> **Purpose:** Step-by-step guide to build, sign with a local keystore, install on a physical Android device, and run pre-release checks (zero Play Store assumptions).
 > **Owner Agent:** Android Agent
 > **Read First:** [AGENTS.md](../AGENTS.md), [ANDROID_STUDIO_SETUP.md](./ANDROID_STUDIO_SETUP.md), [TESTING_EVALS.md](./TESTING_EVALS.md), [INTEGRATION.md](./INTEGRATION.md)
 
-# RELEASE_PLAYBOOK.md — Release APK & Honor X7a Installation
+# RELEASE_PLAYBOOK.md — Release APK & Physical Device Installation
 
 EdibleFin is distributed directly as a signed release `.apk` (no Google Play Console account or store submission required).
 
@@ -22,7 +22,7 @@ Then configure `signingConfigs.release` in `android-app/app/build.gradle.kts` to
 
 ---
 
-## 2. Build & Install on Honor X7a (`RKY-LX2`, Android 14)
+## 2. Build & Install on Physical Android Device (Android 14)
 
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"
@@ -38,5 +38,5 @@ adb install -r app\build\outputs\apk\release\app-release.apk
 - [ ] `seed_fish_catalog.json` inside `assets/` is identical to `data/firestore/seed_fish_catalog.json` and aligned with ML labels (`VERIFY_BEFORE_BUILD.md` #15).
 - [ ] `R8` / ProGuard release build runs CameraX + TFLite + Firestore + JSON fallback with zero obfuscation crashes (`VERIFY` keep rules).
 - [ ] Release APK size `< 45 MB` verified in Android Studio APK Analyzer (consider converting `res/drawable/fish_*.jpg` to `.webp` if size budget tightens).
-- [ ] Airplane Mode first-launch test (`TC-10`), EN/CEB toggle (`TC-02`), and all manual test cases (`TC-01`–`TC-17`) pass on the Honor X7a.
+- [ ] Airplane Mode first-launch test (`TC-10`), EN/CEB toggle (`TC-02`), and all manual test cases (`TC-01`–`TC-17`) pass on the target Android device.
 - [ ] No debug logs printing sensitive or noisy stack traces in release build.

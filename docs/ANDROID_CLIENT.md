@@ -88,7 +88,7 @@ android-app/app/src/main/
    * **`FishDetailScreen`:** 1:1 fish photo card, `FlowRow` status chips (**renders *Buriring*'s `Toxic` / `Makahilo` `StatusChipType.Caution` chip exclusively on Detail**, keeping Home and Guide cards visually balanced), local name chips, Description, Habitat, Safety Info, Verified Source, and fixed `DisclaimerCard`.
 6. **Settings (`SettingsScreen`) & Sub-Screens (`LanguageScreen`, `ThemeScreen`, `AboutScreen`):**
    * `SettingsScreen` header includes a round back button returning to `Home`, plus grouped Stoic list cards (`SettingsGroup`, `SettingsRow`, `SettingsDivider`): **Preferences** (`Languages`, `Theme`) and **About** (`About EdibleFin`).
-   * `LanguageScreen` switches live between English and Cebuano; `ThemeScreen` switches live between `Automatic`, `Light`, and `Dark`; `AboutScreen` presents scope facts, disclaimer, and solo-developer scope (no team roster card).
+   * `LanguageScreen` switches live between English and Cebuano; `ThemeScreen` switches live between `Automatic`, `Light`, and `Dark`; `AboutScreen` presents scope facts and disclaimer (no team roster card).
 
 ### 3.1 Universal Navigation, Motion & Floating Nav Bar
 * **Universal Motion (`NavMotion` in `AppNavigation.kt`):**

@@ -1,5 +1,5 @@
 > **Purpose:** Architecture Decision Record (ADR) index, lifecycle statuses, and standard template.
-> **Owner Agent:** Governance (Solo Developer)
+> **Owner Agent:** Governance (Developer)
 > **Read First:** [../../AGENTS.md](../../AGENTS.md), [../ARCHITECTURE.md](../ARCHITECTURE.md)
 
 # Architecture Decision Records (ADRs)

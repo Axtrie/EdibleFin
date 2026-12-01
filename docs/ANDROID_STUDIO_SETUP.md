@@ -1,4 +1,4 @@
-> **Purpose:** Complete step-by-step guide to install Android Studio, configure SDKs and JDK, open the `android-app/` Gradle project, and run EdibleFin on an Honor X7a physical phone or emulator.
+> **Purpose:** Complete step-by-step guide to install Android Studio, configure SDKs and JDK, open the `android-app/` Gradle project, and run EdibleFin on a physical Android phone or emulator.
 > **Owner Agent:** Android Agent / Governance
 > **Read First:** [AGENTS.md](../AGENTS.md), [DEVELOPMENT_SETUP.md](./DEVELOPMENT_SETUP.md), [TECH_STACK.md](./TECH_STACK.md)
 
@@ -18,7 +18,7 @@ This guide covers installing **Android Studio** on Windows 11, syncing the **Edi
 | **Gradle Wrapper** | `8.10.2` (bundled in `android-app/gradle/wrapper/gradle-wrapper.properties`) |
 | **AGP / Kotlin** | AGP `8.7.3` / Kotlin `2.0.21` (`android-app/gradle/libs.versions.toml`) |
 | **Compile / Target / Min SDK** | `compileSdk = 36` (`VERIFY`), `targetSdk = 36` (`VERIFY`), `minSdk = 26` (Android 8.0) |
-| **Target Physical Device** | Honor X7a (`RKY-LX2`, Android 14, 6 GB RAM) or any Android 8.0+ phone |
+| **Target Physical Device** | Android 8.0+ phone (validated on Android 14 physical hardware) |
 
 ---
 
@@ -71,7 +71,7 @@ This guide covers installing **Android Studio** on Windows 11, syncing the **Edi
 
 ## 4. Running the App from Android Studio
 
-### Option A: Physical Android Phone (Recommended — Honor X7a / Android 14)
+### Option A: Physical Android Phone (Recommended — Android 14)
 
 #### Via USB Cable:
 1. On your phone, go to **Settings → About phone** and tap **Build number** 7 times to enable **Developer options**.

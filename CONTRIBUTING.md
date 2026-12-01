@@ -1,11 +1,11 @@
-> **Purpose:** Solo-developer Git workflow, branching, commit conventions, verification checklist, agent commit rules, and excluded files policy.
-> **Owner Agent:** Governance (Solo Developer)
+> **Purpose:** Git workflow, branching, commit conventions, verification checklist, agent commit rules, and excluded files policy.
+> **Owner Agent:** Governance
 > **Read First:** [AGENTS.md](./AGENTS.md), [.gitignore](./.gitignore), [docs/FOLDER_STRUCTURE.md](./docs/FOLDER_STRUCTURE.md)
 
-# CONTRIBUTING.md — Solo Developer & Agent Git Workflow
+# CONTRIBUTING.md — Git Workflow & Conventions
 
-## 1. Branching Strategy (Solo Developer)
-* Keep `main` always buildable and runnable on the Honor X7a.
+## 1. Branching Strategy
+* Keep `main` always buildable and runnable on the target physical Android device.
 * Work on short-lived branches per phase or module:
   * `feat/data-seed`
   * `feat/ml-pipeline`
